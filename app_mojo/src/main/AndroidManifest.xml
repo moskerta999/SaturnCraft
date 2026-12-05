@@ -51,6 +51,7 @@
 
         <activity
             android:name=".TestStorageActivity"
+                            android:screenOrientation="sensorLandscape"
             android:exported="true"
             android:label="@string/app_short_name"
             android:launchMode="singleTop">
