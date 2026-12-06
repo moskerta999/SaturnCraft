@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -20,6 +21,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.kdt.mcgui.ProgressLayout;
@@ -81,6 +83,8 @@ public class MainMenuFragment extends Fragment {
         mCharacterSkinHead = view.findViewById(R.id.character_skin_head);
         mCharacterNickname = view.findViewById(R.id.character_nickname);
         Button mChangeSkinButton = view.findViewById(R.id.change_skin_button);
+        Button mChangeNickButton = view.findViewById(R.id.change_nick_button);
+        Button mLoginButton = view.findViewById(R.id.login_button);
         View mDiscordSupportButton = view.findViewById(R.id.discord_support_button);
 
         if (mDiscordSupportButton != null) {
@@ -96,6 +100,15 @@ public class MainMenuFragment extends Fragment {
                 }
                 mSkinPickerLauncher.launch("image/png");
             });
+        }
+
+        if (mChangeNickButton != null) {
+            mChangeNickButton.setOnClickListener(v -> showChangeNickDialog());
+        }
+
+        if (mLoginButton != null) {
+            mLoginButton.setOnClickListener(v ->
+                    Tools.swapFragment(requireActivity(), SelectAuthFragment.class, SelectAuthFragment.TAG, null));
         }
         updateCharacterView();
 
@@ -173,6 +186,31 @@ public class MainMenuFragment extends Fragment {
         } catch (Exception e) {
             Toast.makeText(requireContext(), R.string.mcl_skin_failed, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void showChangeNickDialog() {
+        Account account = Accounts.getCurrent();
+        if (account == null) {
+            Tools.swapFragment(requireActivity(), LocalLoginFragment.class, LocalLoginFragment.TAG, null);
+            return;
+        }
+        EditText input = new EditText(requireContext());
+        input.setText(account.username);
+        input.setSingleLine(true);
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.mcl_change_nick)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    String newNick = input.getText().toString().trim();
+                    if (!newNick.isEmpty()) {
+                        account.username = newNick;
+                        Accounts.saveAccount(account);
+                        ExtraCore.setValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, true);
+                        updateCharacterView();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void runInstallerWithConfirmation() {

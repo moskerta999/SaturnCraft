@@ -26,50 +26,81 @@
 
 			<LinearLayout
 				android:id="@+id/character_card"
-				android:layout_width="match_parent"
+				android:layout_width="0dp"
 				android:layout_height="wrap_content"
-				android:orientation="horizontal"
-				android:gravity="center_vertical"
+				android:orientation="vertical"
 				android:padding="@dimen/padding_large"
-				app:layout_constraintTop_toTopOf="parent">
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintStart_toEndOf="@id/center_guideline"
+				app:layout_constraintEnd_toEndOf="parent">
 
-				<ImageView
-					android:id="@+id/character_skin_head"
-					android:layout_width="48dp"
-					android:layout_height="48dp"
-					android:scaleType="fitCenter"
-					android:src="@drawable/ic_px_edit"
-					android:contentDescription="@string/mcl_change_skin" />
-
-				<TextView
-					android:id="@+id/character_nickname"
-					android:layout_width="0dp"
+				<LinearLayout
+					android:layout_width="match_parent"
 					android:layout_height="wrap_content"
-					android:layout_weight="1"
-					android:layout_marginHorizontal="@dimen/padding_large"
-					android:textColor="@android:color/white"
-					android:textSize="16sp"
-					android:textStyle="bold"
-					android:ellipsize="end"
-					android:maxLines="1"
-					tools:text="Steve" />
+					android:orientation="horizontal"
+					android:gravity="center_vertical">
 
-				<Button
-					android:id="@+id/change_skin_button"
-					android:layout_width="wrap_content"
+					<ImageView
+						android:id="@+id/character_skin_head"
+						android:layout_width="48dp"
+						android:layout_height="48dp"
+						android:scaleType="fitCenter"
+						android:src="@drawable/ic_px_edit"
+						android:contentDescription="@string/mcl_change_skin" />
+
+					<TextView
+						android:id="@+id/character_nickname"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1"
+						android:layout_marginHorizontal="@dimen/padding_medium"
+						android:textColor="@android:color/white"
+						android:textSize="16sp"
+						android:textStyle="bold"
+						android:ellipsize="end"
+						android:maxLines="1"
+						tools:text="Steve" />
+
+					<ImageButton
+						android:id="@+id/discord_support_button"
+						android:layout_width="48dp"
+						android:layout_height="48dp"
+						android:background="?attr/selectableItemBackgroundBorderless"
+						android:scaleType="fitCenter"
+						android:padding="8dp"
+						android:src="@drawable/ic_discord"
+						android:contentDescription="@string/discord_support" />
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="match_parent"
 					android:layout_height="wrap_content"
-					android:text="@string/mcl_change_skin" />
+					android:orientation="horizontal"
+					android:layout_marginTop="@dimen/padding_medium">
 
-				<ImageButton
-					android:id="@+id/discord_support_button"
-					android:layout_width="48dp"
-					android:layout_height="48dp"
-					android:layout_marginStart="@dimen/padding_medium"
-					android:background="?attr/selectableItemBackgroundBorderless"
-					android:scaleType="fitCenter"
-					android:padding="8dp"
-					android:src="@drawable/ic_discord"
-					android:contentDescription="@string/discord_support" />
+					<Button
+						android:id="@+id/change_skin_button"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1"
+						android:text="@string/mcl_change_skin" />
+
+					<Button
+						android:id="@+id/change_nick_button"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1"
+						android:layout_marginStart="@dimen/padding_small"
+						android:text="@string/mcl_change_nick" />
+
+					<Button
+						android:id="@+id/login_button"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1"
+						android:layout_marginStart="@dimen/padding_small"
+						android:text="@string/mcl_login" />
+				</LinearLayout>
 			</LinearLayout>
 
 			<com.kdt.mcgui.LauncherMenuButton
