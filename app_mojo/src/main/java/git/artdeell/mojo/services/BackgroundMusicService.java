@@ -48,6 +48,10 @@ public class BackgroundMusicService extends Service {
     private static final long PAUSE_DELAY_MS = 1500L;
     private static final String CUSTOM_MUSIC_FILENAME = "custom_bg_music";
 
+    private MediaPlayer mMediaPlayer;
+    private boolean mPrepared = false;
+    private boolean mUsingCustomFile = false;
+
     private final Handler mHandler = new Handler(Looper.getMainLooper()) {
         @Override
         public void handleMessage(@NonNull Message msg) {
@@ -82,10 +86,6 @@ public class BackgroundMusicService extends Service {
             }
         }
     };
-
-    private MediaPlayer mMediaPlayer;
-    private boolean mPrepared = false;
-    private boolean mUsingCustomFile = false;
 
     public static File getCustomMusicFile(Context context) {
         return new File(context.getFilesDir(), CUSTOM_MUSIC_FILENAME);
