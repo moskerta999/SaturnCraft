@@ -14,13 +14,14 @@
 		android:layout_width="0dp"
 		android:layout_height="0dp"
 		android:orientation="vertical"
-		app:layout_constraintGuide_percent="0.58" />
+		app:layout_constraintGuide_percent="0.56" />
 
-	<!-- Left Column: Profile Header + Zalith-style Quick Management Grid -->
+	<!-- Left Column: Profile Card + Quick Actions Grid -->
 	<ScrollView
 		android:layout_width="0dp"
 		android:layout_height="0dp"
 		android:layout_marginEnd="@dimen/padding_medium"
+		android:scrollbars="none"
 		android:fillViewport="true"
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintBottom_toBottomOf="parent"
@@ -39,7 +40,7 @@
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:orientation="vertical"
-				android:background="@color/background_bottom_bar"
+				android:background="@drawable/bg_home_card"
 				android:padding="@dimen/padding_medium">
 
 				<LinearLayout
@@ -63,8 +64,8 @@
 
 					<ImageButton
 						android:id="@+id/discord_support_button"
-						android:layout_width="40dp"
-						android:layout_height="40dp"
+						android:layout_width="36dp"
+						android:layout_height="36dp"
 						android:background="?attr/selectableItemBackgroundBorderless"
 						android:scaleType="fitCenter"
 						android:padding="6dp"
@@ -78,74 +79,58 @@
 					android:orientation="horizontal"
 					android:layout_marginTop="@dimen/padding_small">
 
-					<Button
+					<com.kdt.mcgui.LauncherMenuButton
 						android:id="@+id/change_nick_button"
+						style="@style/LauncherMenuButton.Universal"
 						android:layout_width="0dp"
-						android:layout_height="wrap_content"
 						android:layout_weight="1"
 						android:text="@string/mcl_change_nick" />
 
-					<Button
+					<com.kdt.mcgui.LauncherMenuButton
 						android:id="@+id/login_button"
+						style="@style/LauncherMenuButton.Universal"
 						android:layout_width="0dp"
-						android:layout_height="wrap_content"
 						android:layout_weight="1"
 						android:layout_marginStart="@dimen/padding_small"
 						android:text="@string/mcl_login" />
 				</LinearLayout>
 			</LinearLayout>
 
-			<!-- Quick Shortcuts Row 1: Mods (prominent on Home Screen) & Custom Controls -->
+			<!-- Featured: Mods on Home Screen -->
+			<com.kdt.mcgui.LauncherMenuButton
+				android:id="@+id/mods_button"
+				style="@style/LauncherMenuButton.Universal"
+				android:layout_width="match_parent"
+				android:layout_marginTop="@dimen/padding_medium"
+				android:drawableStart="@drawable/ic_px_folder"
+				android:text="@string/modpack_install_instance_button" />
+
+			<!-- Quick Actions Row 1: Custom Controls & Install JAR -->
 			<LinearLayout
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:orientation="horizontal"
-				android:layout_marginTop="@dimen/padding_medium">
-
-				<com.kdt.mcgui.LauncherMenuButton
-					android:id="@+id/mods_button"
-					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="0dp"
-					android:layout_weight="1"
-					android:drawableStart="@drawable/ic_px_folder"
-					android:text="@string/modpack_install_instance_button" />
+				android:layout_marginTop="@dimen/padding_small">
 
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/custom_control_button"
 					style="@style/LauncherMenuButton.Universal"
 					android:layout_width="0dp"
 					android:layout_weight="1"
-					android:layout_marginStart="@dimen/padding_small"
 					android:drawableStart="@drawable/ic_px_gamepad"
 					android:text="@string/mcl_option_customcontrol" />
-			</LinearLayout>
-
-			<!-- Quick Shortcuts Row 2: Install JAR & Open Files -->
-			<LinearLayout
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:orientation="horizontal"
-				android:layout_marginTop="@dimen/padding_small">
 
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/install_jar_button"
 					style="@style/LauncherMenuButton.Universal"
 					android:layout_width="0dp"
 					android:layout_weight="1"
+					android:layout_marginStart="@dimen/padding_small"
 					android:drawableStart="@drawable/ic_px_java_run"
 					android:text="@string/main_install_jar_file" />
-
-				<com.kdt.mcgui.LauncherMenuButton
-					android:id="@+id/open_files_button"
-					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="0dp"
-					android:layout_weight="1"
-					android:layout_marginStart="@dimen/padding_small"
-					android:drawableStart="@drawable/ic_px_folder"
-					android:text="@string/mcl_button_open_directory" />
 			</LinearLayout>
 
-			<!-- Quick Shortcuts Row 3: Share Logs, Wiki, Social Media -->
+			<!-- Quick Actions Row 2: Open Files & Share Logs -->
 			<LinearLayout
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
@@ -153,19 +138,35 @@
 				android:layout_marginTop="@dimen/padding_small">
 
 				<com.kdt.mcgui.LauncherMenuButton
+					android:id="@+id/open_files_button"
+					style="@style/LauncherMenuButton.Universal"
+					android:layout_width="0dp"
+					android:layout_weight="1"
+					android:drawableStart="@drawable/ic_px_folder"
+					android:text="@string/mcl_button_open_directory" />
+
+				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/share_logs_button"
 					style="@style/LauncherMenuButton.Universal"
 					android:layout_width="0dp"
 					android:layout_weight="1"
+					android:layout_marginStart="@dimen/padding_small"
 					android:drawableStart="@drawable/ic_px_sharelog"
 					android:text="@string/main_share_logs" />
+			</LinearLayout>
+
+			<!-- Quick Actions Row 3: Wiki & Social Media -->
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="horizontal"
+				android:layout_marginTop="@dimen/padding_small">
 
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/news_button"
 					style="@style/LauncherMenuButton.Universal"
 					android:layout_width="0dp"
 					android:layout_weight="1"
-					android:layout_marginStart="@dimen/padding_small"
 					android:drawableStart="@drawable/ic_px_book"
 					android:text="@string/mcl_tab_wiki" />
 
@@ -182,13 +183,13 @@
 		</LinearLayout>
 	</ScrollView>
 
-	<!-- Right Column: Zalith-style Play Hub Card -->
+	<!-- Right Column: Modern Play Hub Card -->
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:id="@+id/_background_display_view"
 		android:layout_width="0dp"
 		android:layout_height="0dp"
 		android:layout_marginStart="@dimen/padding_medium"
-		android:background="@color/background_bottom_bar"
+		android:background="@drawable/bg_home_card"
 		android:padding="@dimen/padding_large"
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintBottom_toBottomOf="parent"
@@ -221,7 +222,7 @@
 				android:id="@+id/edit_profile_button"
 				android:layout_width="@dimen/_48sdp"
 				android:layout_height="@dimen/_48sdp"
-				android:background="?android:attr/selectableItemBackground"
+				android:background="?android:attr/selectableItemBackgroundBorderless"
 				android:src="@drawable/ic_px_edit" />
 		</LinearLayout>
 
