@@ -1,5 +1,7 @@
 package git.artdeell.mojo.modding.modpacks.api;
 
+import android.widget.Toast;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.kdt.mcgui.ProgressLayout;
@@ -8,7 +10,12 @@ import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.downloader.Downloader;
 import git.artdeell.mojo.downloader.TaskMetadata;
+import git.artdeell.mojo.instances.Instance;
+import git.artdeell.mojo.instances.Instances;
+import git.artdeell.mojo.progresskeeper.DownloaderProgressWrapper;
 import git.artdeell.mojo.tasks.mojson.mirrors.DownloadMirror;
+import git.artdeell.mojo.utils.DownloadUtils;
+import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
 import git.artdeell.mojo.modding.fabric.FabriclikeUtils;
 import git.artdeell.mojo.modding.forge.ForgelikeUtils;
 import git.artdeell.mojo.modding.lwjgl3ify.Lwjgl3ifyUtils;
@@ -124,8 +131,45 @@ public class ModrinthApi implements ModpackApi{
 
     @Override
     public LoaderInstaller installModpack(ModDetail modDetail, int selectedVersion) throws IOException{
-        //TODO considering only modpacks for now
+        if (!modDetail.isModpack) {
+            return installMod(modDetail, selectedVersion);
+        }
         return ModpackInstaller.downloadModpack(modDetail, selectedVersion, this::installMrpack);
+    }
+
+    private LoaderInstaller installMod(ModDetail modDetail, int selectedVersion) throws IOException {
+        Instance instance = Instances.loadSelectedInstance();
+        if (instance == null) {
+            ProgressLayout.clearProgress(ProgressLayout.INSTALL_MODPACK);
+            ContextExecutor.executeActivity(activity ->
+                    Toast.makeText(activity, R.string.no_instance, Toast.LENGTH_LONG).show());
+            return null;
+        }
+        File modsDir = new File(instance.getGameDirectory(), "mods");
+        FileUtils.ensureDirectory(modsDir);
+        String modUrl = modDetail.versionUrls[selectedVersion];
+        String fileName = modUrl.substring(modUrl.lastIndexOf('/') + 1);
+        int queryIndex = fileName.indexOf('?');
+        if (queryIndex != -1) {
+            fileName = fileName.substring(0, queryIndex);
+        }
+        if (fileName.isEmpty() || !fileName.endsWith(".jar")) {
+            fileName = modDetail.title.replaceAll("[^a-zA-Z0-9._-]", "_") + ".jar";
+        }
+        File targetFile = new File(modsDir, fileName);
+        try {
+            DownloadUtils.downloadFileMonitored(
+                    modUrl,
+                    targetFile,
+                    null,
+                    new DownloaderProgressWrapper(R.string.modpack_download_downloading_mods, ProgressLayout.INSTALL_MODPACK)
+            );
+            ContextExecutor.executeActivity(activity ->
+                    Toast.makeText(activity, R.string.modpack_install_toast_success, Toast.LENGTH_SHORT).show());
+        } finally {
+            ProgressLayout.clearProgress(ProgressLayout.INSTALL_MODPACK);
+        }
+        return null;
     }
 
     public LoaderInstaller installLocalModpack(String modpackName, File modpackFile, String icon) throws IOException {

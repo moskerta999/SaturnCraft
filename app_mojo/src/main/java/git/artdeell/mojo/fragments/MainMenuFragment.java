@@ -82,13 +82,15 @@ public class MainMenuFragment extends Fragment {
         mCharacterNickname = view.findViewById(R.id.character_nickname);
         Button mChangeSkinButton = view.findViewById(R.id.change_skin_button);
 
-        mChangeSkinButton.setOnClickListener(v -> {
-            if (Accounts.getCurrent() == null) {
-                Toast.makeText(requireContext(), R.string.no_saved_accounts, Toast.LENGTH_SHORT).show();
-                return;
-            }
-            mSkinPickerLauncher.launch("image/png");
-        });
+        if (mChangeSkinButton != null) {
+            mChangeSkinButton.setOnClickListener(v -> {
+                if (Accounts.getCurrent() == null) {
+                    Toast.makeText(requireContext(), R.string.no_saved_accounts, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                mSkinPickerLauncher.launch("image/png");
+            });
+        }
         updateCharacterView();
 
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
