@@ -234,17 +234,23 @@ public final class Tools {
     }
 
     @SuppressWarnings("deprecation")
-    private static void setLegacyFullscreen(View insetView, boolean fullscreen) {
+    private static void setLegacyFullscreen(View insetView, boolean hideStatusBar, boolean hideNavBar) {
         View.OnSystemUiVisibilityChangeListener listener = (visibility)->{
-            if(fullscreen && (visibility & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) {
-                insetView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        | View.SYSTEM_UI_FLAG_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-            }else if(!fullscreen) {
+            if(!hideStatusBar && !hideNavBar) {
                 insetView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
+                return;
+            }
+            boolean needsStatusHide = hideStatusBar && (visibility & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0;
+            boolean needsNavHide = hideNavBar && (visibility & View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0;
+            if(needsStatusHide || needsNavHide) {
+                int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+                if(hideStatusBar) {
+                    flags |= View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+                }
+                if(hideNavBar) {
+                    flags |= View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+                }
+                insetView.setSystemUiVisibility(flags);
             }
         };
         listener.onSystemUiVisibilityChange(insetView.getSystemUiVisibility());
@@ -254,13 +260,17 @@ public final class Tools {
     public static void setInsetsMode(Activity activity, boolean noSystemBars, boolean ignoreNotch) {
         Window window = activity.getWindow();
         View insetView = activity.findViewById(android.R.id.content);
+        boolean showNavBar = LauncherPreferences.PREF_SHOW_NAVIGATION_BAR;
         // Don't ignore system bars in window mode (will put game behind window button bar)
-        if(SDK_INT >= Build.VERSION_CODES.N && activity.isInMultiWindowMode()) noSystemBars = false;
+        if(SDK_INT >= Build.VERSION_CODES.N && activity.isInMultiWindowMode()) {
+            noSystemBars = false;
+            showNavBar = true;
+        }
 
         int bgColor;
         // The status bars are completely transparent and will take their color from the inset view
         // background drawable.
-        if(!noSystemBars) bgColor = activity.getResources().getColor(R.color.background_status_bar);
+        if(!noSystemBars || showNavBar) bgColor = activity.getResources().getColor(R.color.background_status_bar);
         else bgColor = Color.BLACK;
 
         // On API 35 onwards, apps are edge-to-edge by default and are controlled entirely though the
@@ -270,7 +280,7 @@ public final class Tools {
         // The AppCompat APIs don't work well, and break when opening alert dialogs on older Android
         // versions. Use the legacy fullscreen flags for lower APIs. (notch is already handled above)
         if(SDK_INT < Build.VERSION_CODES.R) {
-            setLegacyFullscreen(insetView, noSystemBars);
+            setLegacyFullscreen(insetView, noSystemBars, !showNavBar);
             return;
         }
         // Code below expects this to be set to false, since that's the SDK 35 default.
@@ -281,14 +291,19 @@ public final class Tools {
         WindowInsetsController insetsController = window.getInsetsController();
         if(insetsController != null) {
             insetsController.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            if(noSystemBars) insetsController.hide(WindowInsets.Type.systemBars());
-            else insetsController.show(WindowInsets.Type.systemBars());
+            if(noSystemBars) insetsController.hide(WindowInsets.Type.statusBars());
+            else insetsController.show(WindowInsets.Type.statusBars());
+
+            if(showNavBar) insetsController.show(WindowInsets.Type.navigationBars());
+            else insetsController.hide(WindowInsets.Type.navigationBars());
         }
 
-        boolean fFullscreen = noSystemBars;
+        boolean fHideStatusBar = noSystemBars;
+        boolean fShowNavBar = showNavBar;
         insetView.setOnApplyWindowInsetsListener((v, windowInsets) -> {
             int insetMask = 0;
-            if(!fFullscreen) insetMask |= WindowInsets.Type.systemBars();
+            if(!fHideStatusBar) insetMask |= WindowInsets.Type.statusBars();
+            if(fShowNavBar) insetMask |= WindowInsets.Type.navigationBars();
             if(!ignoreNotch) insetMask |= WindowInsets.Type.displayCutout();
             if(insetMask != 0) {
                 Insets insets = windowInsets.getInsets(insetMask);

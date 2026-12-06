@@ -9,10 +9,11 @@ import de.undercouch.gradle.tasks.download.Download
 static def getDate() { return new Date().format('yyyyMMdd') }
 
 static def getDateSeconds() {
+    int baseVersionCode = 172006
     if (System.getenv("GITHUB_ACTIONS") == "true") {
-        return Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER"))
+        return baseVersionCode + Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER"))
     } else {
-        return 172005
+        return baseVersionCode
     }
 }
 
@@ -20,12 +21,15 @@ def getVersionName = {
     def currentBranch = grgit.branch.current()
     def latestCommit = grgit.log(maxCommits: 1)
     def dateToday = getDate()
+    def patchVersion = System.getenv("GITHUB_ACTIONS") == "true"
+            ? (1 + Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER")))
+            : 2
     if(currentBranch == null || latestCommit == null) {
-        return "LOCAL-${dateToday}"
+        return "0.0.${patchVersion}-LOCAL-${dateToday}"
     }else {
         def branchName = currentBranch.getName()
         def commitAbbreviation = latestCommit.abbreviatedId
-        return "justicia-${dateToday}-${commitAbbreviation}-${branchName}"
+        return "0.0.${patchVersion}-${dateToday}-${commitAbbreviation}-${branchName}"
     }
 }
 

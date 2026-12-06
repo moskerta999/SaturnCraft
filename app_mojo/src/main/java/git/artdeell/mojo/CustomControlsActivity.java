@@ -20,6 +20,8 @@ import git.artdeell.mojo.input.ControlJoystickData;
 import git.artdeell.mojo.input.ControlLayout;
 import git.artdeell.mojo.input.EditorExitable;
 import git.artdeell.mojo.prefs.LauncherPreferences;
+import git.artdeell.mojo.services.BackgroundMusicController;
+import git.artdeell.mojo.services.BackgroundMusicService;
 import git.artdeell.mojo.utils.CropperUtils;
 
 import java.io.IOException;
@@ -31,10 +33,12 @@ public class CustomControlsActivity extends BaseActivity implements EditorExitab
 	private ControlLayout mControlLayout;
 	private CropperUtils.CropperReceiver mCropperReceiver;
 	private ActivityResultLauncher<?> mCropperLauncher;
+	private BackgroundMusicController mMusicController;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
+		mMusicController = new BackgroundMusicController(this, BackgroundMusicService.TOKEN_CONTROLS);
 
 		mCropperLauncher = CropperUtils.registerCropper(this, this);
 
@@ -78,6 +82,18 @@ public class CustomControlsActivity extends BaseActivity implements EditorExitab
 			mDrawerLayout.closeDrawers();
 		});
 		mControlLayout.setModifiable(true);
+	}
+
+	@Override
+	protected void onStart() {
+		super.onStart();
+		if (mMusicController != null) mMusicController.onStart();
+	}
+
+	@Override
+	protected void onStop() {
+		if (mMusicController != null) mMusicController.onStop();
+		super.onStop();
 	}
 
 	@Override

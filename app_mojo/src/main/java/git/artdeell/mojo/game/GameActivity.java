@@ -69,6 +69,8 @@ import git.artdeell.mojo.game.platform.Platform;
 import git.artdeell.mojo.game.platform.backend.DummyBackend;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 import git.artdeell.mojo.prefs.QuickSettingSideDialog;
+import git.artdeell.mojo.services.BackgroundMusicController;
+import git.artdeell.mojo.services.BackgroundMusicService;
 import git.artdeell.mojo.services.GameService;
 import git.artdeell.mojo.tasks.AsyncAssetManager;
 import git.artdeell.mojo.utils.JREUtils;
@@ -108,6 +110,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     public ArrayAdapter<String> ingameControlsEditorArrayAdapter;
     public AdapterView.OnItemClickListener ingameControlsEditorListener;
     private GameService.LocalBinder mServiceBinder;
+    private BackgroundMusicController mMusicController;
 
     private QuickSettingSideDialog mQuickSettingSideDialog;
 
@@ -136,6 +139,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         Intent gameServiceIntent = new Intent(this, GameService.class);
         // Start the service a bit early
         ContextCompat.startForegroundService(this, gameServiceIntent);
+        mMusicController = new BackgroundMusicController(this, BackgroundMusicService.TOKEN_GAME);
         initLayout(R.layout.activity_basemain);
 
         Platform.initialize(this, launcherGLView);
@@ -169,9 +173,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
                 mImeHeight = 0;
                 if(androidCompat) {
                     // AndroidX keeps SystemUI visible for some reason after IME session
-                    view.postDelayed(() -> {
-                        view.setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN);
-                    }, 150);
+                    view.postDelayed(() -> Tools.setInsetsMode(GameActivity.this, setFullscreen(), shouldIgnoreNotch()), 150);
                 }
                 return insets;
             }
@@ -351,12 +353,14 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     @Override
     protected void onStart() {
         super.onStart();
+        if(mMusicController != null) mMusicController.onStart();
         PLATFORM.setVisible(true);
     }
 
     @Override
     protected void onStop() {
         PLATFORM.setVisible(false);
+        if(mMusicController != null) mMusicController.onStop();
         super.onStop();
     }
 

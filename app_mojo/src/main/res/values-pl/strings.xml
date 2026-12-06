@@ -370,4 +370,26 @@
     <string name="local_login_bad_username_title">Nieodpowiednia nazwa użytkownika</string>
     <string name="local_login_bad_username_text">Nazwa użytkownika musi posiadać od 3 do 16 znaków, i musi zawierać tylko latyńskie litery, numery od 0 do 9 oraz podkreślenia.</string>
     <string name="quick_setting_title">Szybkie ustawienia</string>
+
+    <string name="preference_category_audio_appearance">Dźwięk i wygląd</string>
+    <string name="preference_bg_music_enable_title">Włącz muzykę w tle</string>
+    <string name="preference_bg_music_enable_summary_on">Odtwarzanie: %s</string>
+    <string name="preference_bg_music_enable_summary_off">Muzyka w tle jest wyłączona</string>
+    <string name="preference_bg_music_default_name">Domyślny utwór</string>
+    <string name="preference_bg_music_add_title">Dodaj nową muzykę</string>
+    <string name="preference_bg_music_add_summary">Wybierz własny plik muzyczny dla lobby i gry</string>
+    <string name="preference_bg_music_add_dialog_title">Własna muzyka w tle</string>
+    <string name="preference_bg_music_add_choose">Wybierz plik audio</string>
+    <string name="preference_bg_music_add_restore">Przywróć domyślną muzykę</string>
+    <string name="preference_bg_music_disable_title">Wyłącz muzykę</string>
+    <string name="preference_bg_music_disable_summary">Zatrzymaj i wyłącz muzykę w tle</string>
+    <string name="preference_bg_music_enabled_toast">Włączono muzykę w tle</string>
+    <string name="preference_bg_music_disabled_toast">Wyłączono muzykę w tle</string>
+    <string name="preference_bg_music_added_toast">Dodano nową muzykę w tle</string>
+    <string name="preference_bg_music_restored_toast">Przywrócono domyślną muzykę</string>
+    <string name="preference_bg_music_add_failed">Nie udało się wczytać wybranego pliku audio</string>
+    <string name="preference_animated_background_title">Animowane tło</string>
+    <string name="preference_animated_background_description">Odtwarzaj animowane tło w pętli na ekranie głównym i logowania</string>
+    <string name="preference_show_navigation_bar_title">Pasek nawigacji</string>
+    <string name="preference_show_navigation_bar_description">Pokaż systemowy pasek nawigacji (domyślnie wyłączony podczas gry)</string>
 </resources>

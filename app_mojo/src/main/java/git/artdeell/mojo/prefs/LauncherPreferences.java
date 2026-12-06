@@ -26,6 +26,10 @@ import git.artdeell.mojo.R;
 public class LauncherPreferences {
     public static final String PREF_KEY_CURRENT_INSTANCE = "currentInstance";
     public static final String PREF_KEY_SKIP_NOTIFICATION_CHECK = "skipNotificationPermissionCheck";
+    public static final String PREF_KEY_BG_MUSIC_ENABLED = "bgMusicEnabled";
+    public static final String PREF_KEY_BG_MUSIC_CUSTOM_NAME = "bgMusicCustomName";
+    public static final String PREF_KEY_ANIMATED_BACKGROUND = "animatedBackground";
+    public static final String PREF_KEY_SHOW_NAVIGATION_BAR = "showNavigationBar";
 
     public static SharedPreferences DEFAULT_PREF;
     public static String PREF_RENDERER = "opengles2";
@@ -80,6 +84,10 @@ public class LauncherPreferences {
     public static boolean PREF_UBWC_WORKAROUND = false;
     public static boolean PREF_DISABLE_BLOCKLIST = false;
     public static String PREF_VULKAN_DRIVER = null;
+    public static boolean PREF_BG_MUSIC_ENABLED = true;
+    public static String PREF_BG_MUSIC_CUSTOM_NAME = null;
+    public static boolean PREF_ANIMATED_BACKGROUND = true;
+    public static boolean PREF_SHOW_NAVIGATION_BAR = false;
 
     public static void loadPreferences(Context ctx) {
         //Required for CTRLDEF_FILE and MultiRT
@@ -130,6 +138,10 @@ public class LauncherPreferences {
         PREF_UBWC_WORKAROUND = DEFAULT_PREF.getBoolean("ubwcWorkaround", false);
         PREF_DISABLE_BLOCKLIST = DEFAULT_PREF.getBoolean("disableServerBlocklist", true);
         PREF_VULKAN_DRIVER = DEFAULT_PREF.getString("customVulkanDriver", null);
+        PREF_BG_MUSIC_ENABLED = DEFAULT_PREF.getBoolean(PREF_KEY_BG_MUSIC_ENABLED, true);
+        PREF_BG_MUSIC_CUSTOM_NAME = DEFAULT_PREF.getString(PREF_KEY_BG_MUSIC_CUSTOM_NAME, null);
+        PREF_ANIMATED_BACKGROUND = DEFAULT_PREF.getBoolean(PREF_KEY_ANIMATED_BACKGROUND, true);
+        PREF_SHOW_NAVIGATION_BAR = DEFAULT_PREF.getBoolean(PREF_KEY_SHOW_NAVIGATION_BAR, false);
 
         String argLwjglLibname = "-Dorg.lwjgl.opengl.libname=";
         for (String arg : JREUtils.parseJavaArguments(PREF_CUSTOM_JAVA_ARGS)) {

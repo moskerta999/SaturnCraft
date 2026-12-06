@@ -29,6 +29,7 @@ import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.extra.ExtraListener;
+import git.artdeell.mojo.fragments.LocalLoginFragment;
 import git.artdeell.mojo.fragments.MainMenuFragment;
 import git.artdeell.mojo.fragments.MicrosoftLoginFragment;
 import git.artdeell.mojo.fragments.SelectAuthFragment;
@@ -42,6 +43,8 @@ import git.artdeell.mojo.prefs.LauncherPreferences;
 import git.artdeell.mojo.prefs.screens.LauncherPreferenceFragment;
 import git.artdeell.mojo.progresskeeper.ProgressKeeper;
 import git.artdeell.mojo.progresskeeper.TaskCountListener;
+import git.artdeell.mojo.services.BackgroundMusicController;
+import git.artdeell.mojo.services.BackgroundMusicService;
 import git.artdeell.mojo.services.ProgressServiceKeeper;
 import git.artdeell.mojo.tasks.mojson.MoJsonExtras;
 import git.artdeell.mojo.tasks.AsyncVersionList;
@@ -54,6 +57,9 @@ public class LauncherActivity extends BaseActivity {
     private FragmentContainerView mFragmentView;
     private ImageButton mSettingsButton;
     private ProgressLayout mProgressLayout;
+    private LoopingVideoBackgroundView mBackgroundVideoView;
+    private View mBackgroundVideoScrim;
+    private BackgroundMusicController mMusicController;
     private ProgressServiceKeeper mProgressServiceKeeper;
     private NotificationManager mNotificationManager;
     private static ActivityResultLauncher<String> mRequestPermissionLauncher;
@@ -64,6 +70,7 @@ public class LauncherActivity extends BaseActivity {
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_px_sliders : R.drawable.ic_px_home));
+            updateBackgroundVideoState(f);
         }
     };
 
@@ -172,6 +179,7 @@ public class LauncherActivity extends BaseActivity {
 
         getWindow().setBackgroundDrawable(null);
         bindViews();
+        mMusicController = new BackgroundMusicController(this, BackgroundMusicService.TOKEN_LAUNCHER);
         mRequestPermissionLauncher = this.registerForActivityResult(
                 new ActivityResultContracts.RequestPermission(),
                 isAllowed -> {
@@ -209,23 +217,38 @@ public class LauncherActivity extends BaseActivity {
         super.onResume();
         ContextExecutor.setActivity(this);
         InstanceInstaller.postInstallCheck(this);
+        Fragment currentFragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+        updateBackgroundVideoState(currentFragment);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
         ContextExecutor.clearActivity();
+        if(mBackgroundVideoView != null) {
+            mBackgroundVideoView.pausePlayback();
+        }
     }
 
     @Override
     protected void onStart() {
         super.onStart();
+        if(mMusicController != null) mMusicController.onStart();
         getSupportFragmentManager().registerFragmentLifecycleCallbacks(mFragmentCallbackListener, true);
+    }
+
+    @Override
+    protected void onStop() {
+        if(mMusicController != null) mMusicController.onStop();
+        super.onStop();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if(mBackgroundVideoView != null) {
+            mBackgroundVideoView.releasePlayer();
+        }
         mProgressLayout.cleanUpObservers();
         ProgressKeeper.removeTaskCountListener(mProgressLayout);
         ProgressKeeper.removeTaskCountListener(mProgressServiceKeeper);
@@ -322,10 +345,36 @@ public class LauncherActivity extends BaseActivity {
                 .apply();
     }
 
+    private void updateBackgroundVideoState(Fragment currentFragment) {
+        if(mBackgroundVideoView == null || mBackgroundVideoScrim == null) return;
+        boolean shouldShow = LauncherPreferences.PREF_ANIMATED_BACKGROUND && isVideoBackgroundFragment(currentFragment);
+        mBackgroundVideoView.setActive(shouldShow);
+        mBackgroundVideoScrim.setVisibility(shouldShow ? View.VISIBLE : View.GONE);
+    }
+
+    private boolean isVideoBackgroundFragment(Fragment fragment) {
+        return fragment instanceof MainMenuFragment
+                || fragment instanceof SelectAuthFragment
+                || fragment instanceof LocalLoginFragment;
+    }
+
+    public static void applyFragmentBackground(View rootView, View bottomBarView) {
+        if(rootView == null) return;
+        if(LauncherPreferences.PREF_ANIMATED_BACKGROUND) {
+            rootView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+            if(bottomBarView != null) bottomBarView.setAlpha(0.78f);
+        } else {
+            rootView.setBackgroundColor(ContextCompat.getColor(rootView.getContext(), R.color.background_app));
+            if(bottomBarView != null) bottomBarView.setAlpha(1.0f);
+        }
+    }
+
     /** Stuff all the view boilerplate here */
     private void bindViews(){
         mFragmentView = findViewById(R.id.container_fragment);
         mSettingsButton = findViewById(R.id.setting_button);
         mProgressLayout = findViewById(R.id.progress_layout);
+        mBackgroundVideoView = findViewById(R.id.background_video_view);
+        mBackgroundVideoScrim = findViewById(R.id.background_video_scrim);
     }
 }

@@ -54,6 +54,42 @@
             android:icon="@drawable/ic_px_experiment"/>
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:title="@string/preference_category_audio_appearance">
+
+        <Preference
+            android:key="bg_music_enable"
+            android:title="@string/preference_bg_music_enable_title"
+            android:icon="@drawable/ic_px_dynamic" />
+
+        <Preference
+            android:key="bg_music_add"
+            android:title="@string/preference_bg_music_add_title"
+            android:summary="@string/preference_bg_music_add_summary"
+            android:icon="@drawable/ic_px_file" />
+
+        <Preference
+            android:key="bg_music_disable"
+            android:title="@string/preference_bg_music_disable_title"
+            android:summary="@string/preference_bg_music_disable_summary"
+            android:icon="@drawable/ic_px_trash" />
+
+        <SwitchPreferenceCompat
+            android:key="animatedBackground"
+            android:defaultValue="true"
+            android:title="@string/preference_animated_background_title"
+            android:summary="@string/preference_animated_background_description"
+            android:icon="@drawable/ic_px_image" />
+
+        <SwitchPreferenceCompat
+            android:key="showNavigationBar"
+            android:defaultValue="false"
+            android:title="@string/preference_show_navigation_bar_title"
+            android:summary="@string/preference_show_navigation_bar_description"
+            android:icon="@drawable/ic_px_viewport_expand" />
+
+    </PreferenceCategory>
+
     <SwitchPreferenceCompat
         android:title="@string/preference_force_english_title"
         android:key="force_english"

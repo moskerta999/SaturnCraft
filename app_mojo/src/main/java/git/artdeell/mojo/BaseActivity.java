@@ -74,4 +74,8 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected boolean shouldIgnoreNotch(){
         return PREF_IGNORE_NOTCH;
     }
+
+    public void refreshInsetsMode() {
+        Tools.setInsetsMode(this, setFullscreen(), shouldIgnoreNotch());
+    }
 }
