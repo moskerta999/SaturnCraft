@@ -32,7 +32,7 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
 
     private SharedPreferences.Editor mEditor;
 
-    private SwitchCompat mGyroSwitch, mGyroXSwitch, mGyroYSwitch, mGestureSwitch;
+    private SwitchCompat mGyroSwitch, mGyroXSwitch, mGyroYSwitch, mGestureSwitch, mMusicSwitch;
     private CustomSeekbar mGyroSensitivityBar, mMouseSpeedBar, mGestureDelayBar, mResolutionBar, mTransparencyBar;
     private TextView mGyroSensitivityText, mGyroSensitivityDisplayText, mMouseSpeedText, mGestureDelayText, mGestureDelayDisplayText, mResolutionText, mTransparencyText;
 
@@ -67,6 +67,7 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
         mGyroXSwitch = mDialogContent.findViewById(R.id.checkboxGyroX);
         mGyroYSwitch = mDialogContent.findViewById(R.id.checkboxGyroY);
         mGestureSwitch = mDialogContent.findViewById(R.id.checkboxGesture);
+        mMusicSwitch = mDialogContent.findViewById(R.id.checkboxMusic);
 
         mGyroSensitivityBar = mDialogContent.findViewById(R.id.editGyro_seekbar);
         mMouseSpeedBar = mDialogContent.findViewById(R.id.editMouseSpeed_seekbar);
@@ -101,6 +102,18 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
         mGyroXSwitch.setChecked(mOriginalGyroXEnabled);
         mGyroYSwitch.setChecked(mOriginalGyroYEnabled);
         mGestureSwitch.setChecked(mOriginalGestureDisabled);
+        if (mMusicSwitch != null) {
+            boolean musicMuted = LauncherPreferences.DEFAULT_PREF.getBoolean("muteMusicInGame", false);
+            mMusicSwitch.setChecked(musicMuted);
+            mMusicSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                mEditor.putBoolean("muteMusicInGame", isChecked);
+                android.media.AudioManager am = (android.media.AudioManager) mDialogContent.getContext().getSystemService(Context.AUDIO_SERVICE);
+                if (am != null) {
+                    am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC,
+                            isChecked ? android.media.AudioManager.ADJUST_MUTE : android.media.AudioManager.ADJUST_UNMUTE, 0);
+                }
+            });
+        }
 
         mGyroSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             PREF_ENABLE_GYRO = isChecked;

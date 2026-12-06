@@ -53,6 +53,39 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
             resolutionSeekbar.setValue(resolution);
         }
 
+        ListPreference resolutionPreset = requirePreference("resolutionPreset", ListPreference.class);
+        resolutionPreset.setOnPreferenceChangeListener((pref, newValue) -> {
+            String preset = String.valueOf(newValue);
+            LauncherPreferences.PREF_RESOLUTION_PRESET = preset;
+            int targetPercent = -1;
+            if ("1080p".equals(preset)) targetPercent = 100;
+            else if ("720p".equals(preset)) targetPercent = 67;
+            else if ("480p".equals(preset)) targetPercent = 45;
+            if (targetPercent > 0) {
+                resolutionSeekbar.setValue(targetPercent);
+                LauncherPreferences.PREF_SCALE_FACTOR = targetPercent / 100f;
+            }
+            return true;
+        });
+
+        ListPreference aspectRatio = requirePreference("aspectRatio", ListPreference.class);
+        aspectRatio.setOnPreferenceChangeListener((pref, newValue) -> {
+            LauncherPreferences.PREF_ASPECT_RATIO = String.valueOf(newValue);
+            return true;
+        });
+
+        ListPreference launcherTheme = requirePreference("launcherTheme", ListPreference.class);
+        launcherTheme.setOnPreferenceChangeListener((pref, newValue) -> {
+            LauncherPreferences.PREF_LAUNCHER_THEME = String.valueOf(newValue);
+            return true;
+        });
+
+        Preference customThemeCreator = requirePreference("customThemeCreator");
+        customThemeCreator.setOnPreferenceClickListener(pref -> {
+            showCustomThemeCreatorDialog();
+            return true;
+        });
+
         // Sustained performance is only available since Nougat
         SwitchPreferenceCompat sustainedPerfSwitch = requirePreference("sustainedPerformance",
                 SwitchPreferenceCompat.class);
@@ -94,6 +127,41 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         computeVisibility();
     }
 
+    private void showCustomThemeCreatorDialog() {
+        android.widget.LinearLayout layout = new android.widget.LinearLayout(requireContext());
+        layout.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        layout.setPadding(pad, pad, pad, pad);
+
+        final android.widget.EditText primaryInput = new android.widget.EditText(requireContext());
+        primaryInput.setHint("Kolor główny (hex, np. #6200EE)");
+        primaryInput.setText(LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY);
+        layout.addView(primaryInput);
+
+        final android.widget.EditText bgInput = new android.widget.EditText(requireContext());
+        bgInput.setHint("Kolor tła (hex, np. #121212)");
+        bgInput.setText(LauncherPreferences.PREF_CUSTOM_THEME_BG);
+        layout.addView(bgInput);
+
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle("Kreator własnego motywu")
+                .setView(layout)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    String primary = primaryInput.getText().toString().trim();
+                    String bg = bgInput.getText().toString().trim();
+                    if (!primary.isEmpty()) LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY = primary;
+                    if (!bg.isEmpty()) LauncherPreferences.PREF_CUSTOM_THEME_BG = bg;
+                    LauncherPreferences.PREF_LAUNCHER_THEME = "custom";
+                    LauncherPreferences.DEFAULT_PREF.edit()
+                            .putString("customThemePrimary", LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY)
+                            .putString("customThemeBackground", LauncherPreferences.PREF_CUSTOM_THEME_BG)
+                            .putString("launcherTheme", "custom")
+                            .apply();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -107,6 +175,41 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
     public void onSharedPreferenceChanged(SharedPreferences p, String s) {
         super.onSharedPreferenceChanged(p, s);
         computeVisibility();
+    }
+
+    private void showCustomThemeCreatorDialog() {
+        android.widget.LinearLayout layout = new android.widget.LinearLayout(requireContext());
+        layout.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        layout.setPadding(pad, pad, pad, pad);
+
+        final android.widget.EditText primaryInput = new android.widget.EditText(requireContext());
+        primaryInput.setHint("Kolor główny (hex, np. #6200EE)");
+        primaryInput.setText(LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY);
+        layout.addView(primaryInput);
+
+        final android.widget.EditText bgInput = new android.widget.EditText(requireContext());
+        bgInput.setHint("Kolor tła (hex, np. #121212)");
+        bgInput.setText(LauncherPreferences.PREF_CUSTOM_THEME_BG);
+        layout.addView(bgInput);
+
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle("Kreator własnego motywu")
+                .setView(layout)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    String primary = primaryInput.getText().toString().trim();
+                    String bg = bgInput.getText().toString().trim();
+                    if (!primary.isEmpty()) LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY = primary;
+                    if (!bg.isEmpty()) LauncherPreferences.PREF_CUSTOM_THEME_BG = bg;
+                    LauncherPreferences.PREF_LAUNCHER_THEME = "custom";
+                    LauncherPreferences.DEFAULT_PREF.edit()
+                            .putString("customThemePrimary", LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY)
+                            .putString("customThemeBackground", LauncherPreferences.PREF_CUSTOM_THEME_BG)
+                            .putString("launcherTheme", "custom")
+                            .apply();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void computeVisibility(){

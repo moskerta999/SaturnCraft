@@ -31,6 +31,36 @@
             android:icon="@drawable/ic_px_resolution"
             />
 
+        <androidx.preference.ListPreference
+            android:key="resolutionPreset"
+            android:title="Preset rozdzielczości"
+            android:defaultValue="custom"
+            android:entries="@array/resolution_preset_names"
+            android:entryValues="@array/resolution_preset_values"
+            app2:useSimpleSummaryProvider="true" />
+
+        <androidx.preference.ListPreference
+            android:key="aspectRatio"
+            android:title="Proporcje ekranu (Aspect Ratio)"
+            android:defaultValue="auto"
+            android:entries="@array/aspect_ratio_names"
+            android:entryValues="@array/aspect_ratio_values"
+            app2:useSimpleSummaryProvider="true" />
+
+        <androidx.preference.ListPreference
+            android:key="launcherTheme"
+            android:title="Motyw launchera (Theme)"
+            android:defaultValue="default"
+            android:entries="@array/theme_names"
+            android:entryValues="@array/theme_values"
+            app2:useSimpleSummaryProvider="true" />
+
+        <Preference
+            android:key="customThemeCreator"
+            android:title="Kreator własnego motywu"
+            android:summary="Dostosuj własne kolory motywu launchera"
+            android:persistent="false" />
+
         <androidx.preference.SwitchPreferenceCompat
             android:title="@string/preference_sustained_performance_title"
             android:summary="@string/preference_sustained_performance_description"

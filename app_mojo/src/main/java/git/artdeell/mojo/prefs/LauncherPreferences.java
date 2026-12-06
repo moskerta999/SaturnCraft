@@ -53,6 +53,12 @@ public class LauncherPreferences {
     public static boolean PREF_USE_ALTERNATE_SURFACE = true;
     public static boolean PREF_JAVA_SANDBOX = true;
     public static float PREF_SCALE_FACTOR = 1f;
+    public static String PREF_ASPECT_RATIO = "auto";
+    public static String PREF_RESOLUTION_PRESET = "custom";
+    public static String PREF_LAUNCHER_THEME = "default";
+    public static String PREF_CUSTOM_THEME_PRIMARY = "#6200EE";
+    public static String PREF_CUSTOM_THEME_BG = "#121212";
+    public static String PREF_QUICK_JOIN_SERVER = "";
 
     public static boolean PREF_ENABLE_GYRO = false;
     public static float PREF_GYRO_SENSITIVITY = 1f;
@@ -112,6 +118,12 @@ public class LauncherPreferences {
         PREF_USE_ALTERNATE_SURFACE = DEFAULT_PREF.getBoolean("alternate_surface", isDevicePowerful);
         PREF_JAVA_SANDBOX = DEFAULT_PREF.getBoolean("java_sandbox", true);
         PREF_SCALE_FACTOR = DEFAULT_PREF.getInt("resolutionRatio", findBestResolution(ctx, isDevicePowerful))/100f;
+        PREF_ASPECT_RATIO = DEFAULT_PREF.getString("aspectRatio", "auto");
+        PREF_RESOLUTION_PRESET = DEFAULT_PREF.getString("resolutionPreset", "custom");
+        PREF_LAUNCHER_THEME = DEFAULT_PREF.getString("launcherTheme", "default");
+        PREF_CUSTOM_THEME_PRIMARY = DEFAULT_PREF.getString("customThemePrimary", "#6200EE");
+        PREF_CUSTOM_THEME_BG = DEFAULT_PREF.getString("customThemeBackground", "#121212");
+        PREF_QUICK_JOIN_SERVER = DEFAULT_PREF.getString("quickJoinServer", "");
         PREF_ENABLE_GYRO = DEFAULT_PREF.getBoolean("enableGyro", false);
         PREF_GYRO_SENSITIVITY = ((float)DEFAULT_PREF.getInt("gyroSensitivity", 100))/100f;
         PREF_GYRO_SAMPLE_RATE = DEFAULT_PREF.getInt("gyroSampleRate", 16);

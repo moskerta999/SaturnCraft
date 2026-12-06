@@ -45,6 +45,15 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/editResolution_textView" />
 
+    <!-- Music mute -->
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/checkboxMusic"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_36sdp"
+        android:text="Wyłącz muzykę"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/editResolution_seekbar"/>
+
     <!-- Gyroscope settings -->
     <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/checkboxGyro"
@@ -53,7 +62,7 @@
         android:text="@string/preference_enable_gyro_title"
 
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/editResolution_seekbar"/>
+        app:layout_constraintTop_toBottomOf="@id/checkboxMusic"/>
 
     <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/checkboxGyroX"

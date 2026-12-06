@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="resolution_preset_names">
+        <item>Własny (%)</item>
+        <item>1080p (Full HD)</item>
+        <item>720p (HD)</item>
+        <item>480p (SD)</item>
+    </string-array>
+    <string-array name="resolution_preset_values">
+        <item>custom</item>
+        <item>1080p</item>
+        <item>720p</item>
+        <item>480p</item>
+    </string-array>
+
+    <string-array name="aspect_ratio_names">
+        <item>Automatyczne</item>
+        <item>16:9</item>
+        <item>18:9</item>
+        <item>20:9</item>
+        <item>21:9</item>
+        <item>4:3</item>
+    </string-array>
+    <string-array name="aspect_ratio_values">
+        <item>auto</item>
+        <item>16:9</item>
+        <item>18:9</item>
+        <item>20:9</item>
+        <item>21:9</item>
+        <item>4:3</item>
+    </string-array>
+
+    <string-array name="theme_names">
+        <item>Domyślny (Saturn)</item>
+        <item>Ciemny (AMOLED)</item>
+        <item>Neonowy</item>
+        <item>Fioletowy</item>
+        <item>Własny motyw</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>default</item>
+        <item>amoled</item>
+        <item>neon</item>
+        <item>purple</item>
+        <item>custom</item>
+    </string-array>
+</resources>

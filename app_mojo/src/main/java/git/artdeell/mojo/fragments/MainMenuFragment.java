@@ -94,7 +94,13 @@ public class MainMenuFragment extends Fragment {
         }
         updateCharacterView();
 
-        mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
+        if (mNewsButton != null) {
+            mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
+            mNewsButton.setOnLongClickListener((v)->{
+                Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
+                return true;
+            });
+        }
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
         if (mModsButton != null) {
             mModsButton.setOnClickListener(v ->
@@ -106,15 +112,28 @@ public class MainMenuFragment extends Fragment {
 
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
 
+        EditText quickJoinInput = view.findViewById(R.id.quick_join_server_input);
+        Button quickJoinButton = view.findViewById(R.id.quick_join_button);
+        if (quickJoinInput != null) {
+            quickJoinInput.setText(git.artdeell.mojo.prefs.LauncherPreferences.PREF_QUICK_JOIN_SERVER);
+        }
+        if (quickJoinButton != null) {
+            quickJoinButton.setOnClickListener(v -> {
+                String serverIp = quickJoinInput != null ? quickJoinInput.getText().toString().trim() : "";
+                git.artdeell.mojo.prefs.LauncherPreferences.PREF_QUICK_JOIN_SERVER = serverIp;
+                git.artdeell.mojo.prefs.LauncherPreferences.DEFAULT_PREF.edit()
+                        .putString("quickJoinServer", serverIp)
+                        .apply();
+                ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);
+            });
+        }
+
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 
         mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
 
 
-        mNewsButton.setOnLongClickListener((v)->{
-            Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
-            return true;
-        });
+
     }
 
     private void openGameDirectory(Context context) {

@@ -120,14 +120,6 @@
             android:text="@string/modloader_dl_install_neoforge_instance" />
 
         <com.kdt.mcgui.MineButton
-            android:id="@+id/modded_profile_modpack"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/padding_large"
-            android:layout_marginTop="@dimen/padding_large"
-            android:text="@string/modpack_install_instance_button" />
-
-        <com.kdt.mcgui.MineButton
             android:id="@+id/modded_profile_bta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
