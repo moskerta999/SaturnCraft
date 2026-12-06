@@ -63,6 +63,7 @@ public class MainMenuFragment extends Fragment {
         mRootView = view;
         mBottomBarView = view.findViewById(R.id._background_display_view);
         LauncherActivity.applyFragmentBackground(mRootView, mBottomBarView);
+        Button mNewsButton = view.findViewById(R.id.news_button);
         Button mDiscordButton = view.findViewById(R.id.social_media_button);
         Button mModsButton = view.findViewById(R.id.mods_button);
         Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
@@ -93,6 +94,13 @@ public class MainMenuFragment extends Fragment {
         }
         updateCharacterView();
 
+        if (mNewsButton != null) {
+            mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
+            mNewsButton.setOnLongClickListener((v)->{
+                Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
+                return true;
+            });
+        }
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
         if (mModsButton != null) {
             mModsButton.setOnClickListener(v ->

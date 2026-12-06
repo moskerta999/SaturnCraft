@@ -159,7 +159,7 @@
 					android:text="@string/main_share_logs" />
 			</LinearLayout>
 
-			<!-- Quick Actions Row 3: Social Media -->
+			<!-- Quick Actions Row 3: Social Media & News -->
 			<LinearLayout
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
@@ -169,13 +169,18 @@
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/social_media_button"
 					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="wrap_content"
-					android:layout_height="38dp"
-					android:minHeight="36dp"
-					android:paddingHorizontal="12dp"
-					android:textSize="12sp"
+					android:layout_width="0dp"
+					android:layout_weight="1"
 					android:drawableStart="@drawable/ic_social_media"
 					android:text="@string/mcl_button_social_media" />
+
+				<com.kdt.mcgui.LauncherMenuButton
+					android:id="@+id/news_button"
+					style="@style/LauncherMenuButton.Universal"
+					android:layout_width="0dp"
+					android:layout_weight="1"
+					android:layout_marginStart="@dimen/padding_small"
+					android:text="News" />
 			</LinearLayout>
 
 		</LinearLayout>
