@@ -65,7 +65,10 @@ public interface ModpackApi {
                 }
                 String[] names = new String[instances.size()];
                 for (int i = 0; i < instances.size(); i++) {
-                    names[i] = instances.get(i).name;
+                    Instance inst = instances.get(i);
+                    names[i] = inst.versionId != null && !inst.versionId.isEmpty()
+                            ? inst.name + " (" + inst.versionId + ")"
+                            : inst.name;
                 }
                 new AlertDialog.Builder(context)
                         .setTitle(R.string.select_instance_for_mod)
