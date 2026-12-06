@@ -178,7 +178,7 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
         container.addView(recyclerView);
 
         List<MusicPlaylist.Track> tracks = MusicPlaylist.load(context);
-        RecyclerView.Adapter<RecyclerView.ViewHolder> adapter = new RecyclerView.Adapter<>() {
+        RecyclerView.Adapter<RecyclerView.ViewHolder> adapter = new RecyclerView.Adapter<RecyclerView.ViewHolder>() {
             @NonNull
             @Override
             public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

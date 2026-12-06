@@ -39,6 +39,7 @@ import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.utils.FileUtils;
 
 import java.io.File;
+import java.io.IOException;
 
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
@@ -159,7 +160,11 @@ public class MainMenuFragment extends Fragment {
                     String newNick = input.getText().toString().trim();
                     if (!newNick.isEmpty()) {
                         account.username = newNick;
-                        Accounts.saveAccount(account);
+                        try {
+                            account.save();
+                        } catch (IOException e) {
+                            Tools.showError(requireContext(), e);
+                        }
                         ExtraCore.setValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, true);
                         updateCharacterView();
                     }
