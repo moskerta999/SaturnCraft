@@ -353,7 +353,9 @@
     <string name="modpack_install_notification_data_not_available">Failed to download mod loader information</string>
     <string name="modpack_install_modloader_download_failed">Failed to download the mod loader files</string>
     <string name="modpack_install_download_failed">Failed to download modpack files</string>
-    <string name="modpack_install_instance_button">Create modpack instance</string>
+    <string name="modpack_install_instance_button">Mods</string>
+    <string name="select_instance_for_mod">Select instance</string>
+    <string name="discord_support">Discord Support</string>
     <string name="modpack_install_toast_success">Modpack installation completed!</string>
 
     <string name="notif_error_occured">An error has occurred</string>

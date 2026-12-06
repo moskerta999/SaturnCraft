@@ -81,6 +81,12 @@ public class MainMenuFragment extends Fragment {
         mCharacterSkinHead = view.findViewById(R.id.character_skin_head);
         mCharacterNickname = view.findViewById(R.id.character_nickname);
         Button mChangeSkinButton = view.findViewById(R.id.change_skin_button);
+        View mDiscordSupportButton = view.findViewById(R.id.discord_support_button);
+
+        if (mDiscordSupportButton != null) {
+            mDiscordSupportButton.setOnClickListener(v ->
+                    Tools.openURL(requireActivity(), "https://discord.gg/kYjv6EWstJ"));
+        }
 
         if (mChangeSkinButton != null) {
             mChangeSkinButton.setOnClickListener(v -> {

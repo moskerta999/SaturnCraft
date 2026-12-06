@@ -59,6 +59,17 @@
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
 					android:text="@string/mcl_change_skin" />
+
+				<ImageButton
+					android:id="@+id/discord_support_button"
+					android:layout_width="48dp"
+					android:layout_height="48dp"
+					android:layout_marginStart="@dimen/padding_medium"
+					android:background="?attr/selectableItemBackgroundBorderless"
+					android:scaleType="fitCenter"
+					android:padding="8dp"
+					android:src="@drawable/ic_discord"
+					android:contentDescription="@string/discord_support" />
 			</LinearLayout>
 
 			<com.kdt.mcgui.LauncherMenuButton

@@ -2,12 +2,17 @@ package git.artdeell.mojo.modding.modpacks.api;
 
 
 import android.content.Context;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.kdt.mcgui.ProgressLayout;
 
 import git.artdeell.mojo.MojoApplication;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.instances.Instance;
+import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.modding.modpacks.api.modloader.LoaderInstaller;
 import git.artdeell.mojo.modding.modpacks.models.ModDetail;
 import git.artdeell.mojo.modding.modpacks.models.ModItem;
@@ -16,6 +21,7 @@ import git.artdeell.mojo.modding.modpacks.models.SearchResult;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 
 /**
  *
@@ -50,6 +56,34 @@ public interface ModpackApi {
      * @param selectedVersion The selected version
      */
     default void handleModpackInstallation(Context context, ModDetail modDetail, int selectedVersion) {
+        if (!modDetail.isModpack) {
+            try {
+                List<Instance> instances = Instances.loadAllInstances();
+                if (instances.isEmpty()) {
+                    Toast.makeText(context, R.string.no_instance, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                String[] names = new String[instances.size()];
+                for (int i = 0; i < instances.size(); i++) {
+                    names[i] = instances.get(i).name;
+                }
+                new AlertDialog.Builder(context)
+                        .setTitle(R.string.select_instance_for_mod)
+                        .setItems(names, (dialog, which) -> {
+                            Instances.setSelectedInstance(instances.get(which));
+                            startModpackInstallation(context, modDetail, selectedVersion);
+                        })
+                        .show();
+                return;
+            } catch (IOException e) {
+                Tools.showError(context, e);
+                return;
+            }
+        }
+        startModpackInstallation(context, modDetail, selectedVersion);
+    }
+
+    default void startModpackInstallation(Context context, ModDetail modDetail, int selectedVersion) {
         // Doing this here since when starting installation, the progress does not start immediately
         // which may lead to two concurrent installations (very bad)
         ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, 0, R.string.global_waiting);

@@ -288,6 +288,9 @@
     <string name="modpack_install_notification_data_not_available">Nie udało się pobrać informacji o ładowarce modyfikacji</string>
     <string name="modpack_install_modloader_download_failed">Nie udało się pobrać plików ładowarki modyfikacji</string>
     <string name="modpack_install_download_failed">Nie udało się pobrać plików paczki modów</string>
+    <string name="modpack_install_instance_button">Mody</string>
+    <string name="select_instance_for_mod">Wybierz instancję</string>
+    <string name="discord_support">Wsparcie Discord</string>
     <string name="notif_error_occured">Wystąpił błąd</string>
     <string name="notif_error_occured_desc">Kliknij, aby zobaczyć więcej szczegółów</string>
     <string name="fabric_dl_only_stable">Pokaż tylko stabilne wersje</string>
