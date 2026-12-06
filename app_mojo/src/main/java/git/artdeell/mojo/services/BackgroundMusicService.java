@@ -23,6 +23,7 @@ import git.artdeell.mojo.prefs.LauncherPreferences;
 
 import java.io.File;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -51,6 +52,7 @@ public class BackgroundMusicService extends Service {
     private MediaPlayer mMediaPlayer;
     private boolean mPrepared = false;
     private boolean mUsingCustomFile = false;
+    private int mCurrentTrackIndex = 0;
 
     private final Handler mHandler = new Handler(Looper.getMainLooper()) {
         @Override
@@ -161,6 +163,7 @@ public class BackgroundMusicService extends Service {
         if (token != 0) {
             mActiveTokens.add(token);
         }
+        mCurrentTrackIndex = 0;
         releasePlayer();
         if (isMusicEnabled()) {
             ensurePlaying();
@@ -200,8 +203,22 @@ public class BackgroundMusicService extends Service {
                 .setUsage(AudioAttributes.USAGE_GAME)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                 .build());
-        player.setLooping(true);
         player.setVolume(1.0f, 1.0f);
+
+        List<MusicPlaylist.Track> playlist = MusicPlaylist.load(this);
+        boolean hasPlaylist = !playlist.isEmpty();
+        if (hasPlaylist && mCurrentTrackIndex >= playlist.size()) {
+            mCurrentTrackIndex = 0;
+        }
+        player.setLooping(!hasPlaylist);
+
+        player.setOnCompletionListener(mp -> {
+            if (mp != mMediaPlayer) return;
+            mCurrentTrackIndex++;
+            if (isMusicEnabled() && !mActiveTokens.isEmpty()) {
+                prepareAndPlay();
+            }
+        });
 
         player.setOnPreparedListener(mp -> {
             if (mp != mMediaPlayer) return;
@@ -220,14 +237,18 @@ public class BackgroundMusicService extends Service {
             boolean wasCustom = mUsingCustomFile;
             releasePlayer();
             if (wasCustom) {
-                File customFile = getCustomMusicFile(this);
-                if (customFile.exists() && customFile.delete()) {
-                    Log.w(TAG, "Deleted broken custom music file, falling back to default");
+                if (hasPlaylist) {
+                    MusicPlaylist.removeTrack(this, mCurrentTrackIndex);
+                } else {
+                    File customFile = getCustomMusicFile(this);
+                    if (customFile.exists() && customFile.delete()) {
+                        Log.w(TAG, "Deleted broken custom music file, falling back to default");
+                    }
+                    PreferenceManager.getDefaultSharedPreferences(this)
+                            .edit()
+                            .remove(LauncherPreferences.PREF_KEY_BG_MUSIC_CUSTOM_NAME)
+                            .apply();
                 }
-                PreferenceManager.getDefaultSharedPreferences(this)
-                        .edit()
-                        .remove(LauncherPreferences.PREF_KEY_BG_MUSIC_CUSTOM_NAME)
-                        .apply();
                 if (isMusicEnabled() && !mActiveTokens.isEmpty()) {
                     prepareAndPlay();
                 }
@@ -236,18 +257,24 @@ public class BackgroundMusicService extends Service {
         });
 
         try {
-            File customFile = getCustomMusicFile(this);
-            if (customFile.isFile() && customFile.length() > 0) {
+            if (hasPlaylist) {
                 mUsingCustomFile = true;
-                player.setDataSource(customFile.getAbsolutePath());
+                File trackFile = MusicPlaylist.getTrackFile(this, playlist.get(mCurrentTrackIndex).id);
+                player.setDataSource(trackFile.getAbsolutePath());
             } else {
-                mUsingCustomFile = false;
-                try (AssetFileDescriptor afd = getResources().openRawResourceFd(R.raw.muzyka_w_tle)) {
-                    if (afd == null) {
-                        releasePlayer();
-                        return;
+                File customFile = getCustomMusicFile(this);
+                if (customFile.isFile() && customFile.length() > 0) {
+                    mUsingCustomFile = true;
+                    player.setDataSource(customFile.getAbsolutePath());
+                } else {
+                    mUsingCustomFile = false;
+                    try (AssetFileDescriptor afd = getResources().openRawResourceFd(R.raw.muzyka_w_tle)) {
+                        if (afd == null) {
+                            releasePlayer();
+                            return;
+                        }
+                        player.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
                     }
-                    player.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
                 }
             }
             player.prepareAsync();

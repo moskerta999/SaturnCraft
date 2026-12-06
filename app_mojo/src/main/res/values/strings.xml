@@ -577,6 +577,8 @@
     <string name="preference_bg_music_add_title">Add new music</string>
     <string name="preference_bg_music_add_summary">Choose a custom audio file for lobby and in-game music</string>
     <string name="preference_bg_music_add_dialog_title">Custom background music</string>
+    <string name="preference_bg_music_playlist_empty">No tracks added. Playing default music.</string>
+    <string name="preference_bg_music_playlist_count">Playlist (%d tracks)</string>
     <string name="preference_bg_music_add_choose">Choose audio file</string>
     <string name="preference_bg_music_add_restore">Restore default music</string>
     <string name="preference_bg_music_disable_title">Disable music</string>

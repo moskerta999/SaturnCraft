@@ -40,20 +40,12 @@
 					android:orientation="horizontal"
 					android:gravity="center_vertical">
 
-					<ImageView
-						android:id="@+id/character_skin_head"
-						android:layout_width="48dp"
-						android:layout_height="48dp"
-						android:scaleType="fitCenter"
-						android:src="@drawable/ic_px_edit"
-						android:contentDescription="@string/mcl_change_skin" />
-
 					<TextView
 						android:id="@+id/character_nickname"
 						android:layout_width="0dp"
 						android:layout_height="wrap_content"
 						android:layout_weight="1"
-						android:layout_marginHorizontal="@dimen/padding_medium"
+						android:layout_marginEnd="@dimen/padding_medium"
 						android:textColor="@android:color/white"
 						android:textSize="16sp"
 						android:textStyle="bold"
@@ -79,18 +71,10 @@
 					android:layout_marginTop="@dimen/padding_medium">
 
 					<Button
-						android:id="@+id/change_skin_button"
-						android:layout_width="0dp"
-						android:layout_height="wrap_content"
-						android:layout_weight="1"
-						android:text="@string/mcl_change_skin" />
-
-					<Button
 						android:id="@+id/change_nick_button"
 						android:layout_width="0dp"
 						android:layout_height="wrap_content"
 						android:layout_weight="1"
-						android:layout_marginStart="@dimen/padding_small"
 						android:text="@string/mcl_change_nick" />
 
 					<Button

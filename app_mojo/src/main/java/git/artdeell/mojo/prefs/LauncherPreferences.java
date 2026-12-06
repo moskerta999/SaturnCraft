@@ -28,6 +28,7 @@ public class LauncherPreferences {
     public static final String PREF_KEY_SKIP_NOTIFICATION_CHECK = "skipNotificationPermissionCheck";
     public static final String PREF_KEY_BG_MUSIC_ENABLED = "bgMusicEnabled";
     public static final String PREF_KEY_BG_MUSIC_CUSTOM_NAME = "bgMusicCustomName";
+    public static final String PREF_KEY_BG_MUSIC_PLAYLIST = "bgMusicPlaylist";
     public static final String PREF_KEY_ANIMATED_BACKGROUND = "animatedBackground";
     public static final String PREF_KEY_SHOW_NAVIGATION_BAR = "showNavigationBar";
 
