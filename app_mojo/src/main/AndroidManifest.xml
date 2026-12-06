@@ -43,7 +43,8 @@
         tools:ignore="UnusedAttribute">
         <activity
             android:name=".MissingStorageActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
 
         <meta-data
             android:name="android.max_aspect"
@@ -64,13 +65,15 @@
         <activity
             android:name=".LauncherActivity"
             android:label="@string/app_short_name"
-            android:windowSoftInputMode="adjustResize"/>
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="sensorLandscape"/>
         <activity
             android:name=".ImportControlActivity"
             android:configChanges="keyboard|keyboardHidden"
             android:exported="true"
             android:launchMode="singleInstance"
-            android:windowSoftInputMode="stateVisible">
+            android:windowSoftInputMode="stateVisible"
+            android:screenOrientation="sensorLandscape">
             <intent-filter
                 android:label="@string/import_control_label"
                 android:scheme="content"

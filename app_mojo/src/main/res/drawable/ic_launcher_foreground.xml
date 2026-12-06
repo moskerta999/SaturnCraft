@@ -8,50 +8,50 @@
     <!-- Outer Space Ring (Back part) -->
     <group android:rotation="-25" android:pivotX="54" android:pivotY="54">
         <path
-            android:fillColor="#8C5824"
+            android:fillColor="#0077B6"
             android:pathData="M14,50 Q54,32 94,50 Q54,42 14,50 Z"/>
         <path
-            android:fillColor="#E6A15C"
+            android:fillColor="#00B4D8"
             android:pathData="M10,52 Q54,30 98,52 Q54,38 10,52 Z"/>
     </group>
 
-    <!-- Planet Body (Minecraft blocky / layered look) -->
+    <!-- Planet Body (Minecraft blocky / layered blue look) -->
     <group>
         <path
-            android:fillColor="#D97A2E"
+            android:fillColor="#005F73"
             android:pathData="M32,32 h44 v44 h-44 z"/>
         <path
-            android:fillColor="#F3C335"
+            android:fillColor="#0096C7"
             android:pathData="M36,28 h36 v52 h-36 z"/>
         <path
-            android:fillColor="#E6A15C"
+            android:fillColor="#00B4D8"
             android:pathData="M28,36 h52 v36 h-52 z"/>
             
-        <!-- Planet core sphere shading (Minecraft pixel bands) -->
-        <path android:fillColor="#FFE699" android:pathData="M40,32 h28 v6 h-28 z"/>
-        <path android:fillColor="#F3C335" android:pathData="M34,38 h40 v8 h-40 z"/>
-        <path android:fillColor="#D97A2E" android:pathData="M32,46 h44 v12 h-44 z"/>
-        <path android:fillColor="#B85521" android:pathData="M34,58 h40 v10 h-40 z"/>
-        <path android:fillColor="#8A3319" android:pathData="M40,68 h28 v8 h-28 z"/>
+        <!-- Planet core sphere shading (Minecraft pixel bands in blue tones) -->
+        <path android:fillColor="#90E0EF" android:pathData="M40,32 h28 v6 h-28 z"/>
+        <path android:fillColor="#00B4D8" android:pathData="M34,38 h40 v8 h-40 z"/>
+        <path android:fillColor="#0077B6" android:pathData="M32,46 h44 v12 h-44 z"/>
+        <path android:fillColor="#03045E" android:pathData="M34,58 h40 v10 h-40 z"/>
+        <path android:fillColor="#020338" android:pathData="M40,68 h28 v8 h-28 z"/>
         
         <!-- Pixel highlights -->
-        <path android:fillColor="#FFF4CC" android:pathData="M36,28 h4 v4 h-4 zM40,32 h4 v4 h-4 z"/>
-        <path android:fillColor="#5E220D" android:pathData="M64,68 h4 v4 h-4 zM68,64 h4 v4 h-4 z"/>
+        <path android:fillColor="#CAF0F8" android:pathData="M36,28 h4 v4 h-4 zM40,32 h4 v4 h-4 z"/>
+        <path android:fillColor="#010222" android:pathData="M64,68 h4 v4 h-4 zM68,64 h4 v4 h-4 z"/>
     </group>
 
     <!-- Rings (Front part) -->
     <group android:rotation="-25" android:pivotX="54" android:pivotY="54">
         <path
-            android:fillColor="#F3C335"
+            android:fillColor="#00B4D8"
             android:pathData="M6,54 Q54,68 102,54 Q54,58 6,54 Z"/>
         <path
-            android:fillColor="#FFE699"
+            android:fillColor="#90E0EF"
             android:pathData="M10,56 Q54,72 98,56 Q54,62 10,56 Z"/>
         <path
-            android:fillColor="#B85521"
+            android:fillColor="#03045E"
             android:pathData="M18,58 Q54,74 90,58 Q54,64 18,58 Z"/>
         <path
-            android:fillColor="#E6A15C"
+            android:fillColor="#0077B6"
             android:pathData="M24,60 Q54,76 84,60 Q54,66 24,60 Z"/>
     </group>
 
