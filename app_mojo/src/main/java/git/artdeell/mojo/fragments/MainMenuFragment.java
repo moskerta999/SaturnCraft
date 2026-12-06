@@ -5,13 +5,19 @@ import static git.artdeell.mojo.Tools.shareLog;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -24,6 +30,8 @@ import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.R;
 
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.authenticator.accounts.Account;
+import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
@@ -32,6 +40,7 @@ import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.utils.FileUtils;
 
 import java.io.File;
+import java.io.InputStream;
 
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
@@ -39,6 +48,11 @@ public class MainMenuFragment extends Fragment {
     private mcVersionSpinner mVersionSpinner;
     private View mRootView;
     private View mBottomBarView;
+    private ImageView mCharacterSkinHead;
+    private TextView mCharacterNickname;
+
+    private final ActivityResultLauncher<String> mSkinPickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), this::onSkinPicked);
 
     private final ActivityResultLauncher<Object> mModInstallerLauncher =
             registerForActivityResult(new OpenDocumentWithExtension("jar"), (data)->{
@@ -64,6 +78,18 @@ public class MainMenuFragment extends Fragment {
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+        mCharacterSkinHead = view.findViewById(R.id.character_skin_head);
+        mCharacterNickname = view.findViewById(R.id.character_nickname);
+        Button mChangeSkinButton = view.findViewById(R.id.change_skin_button);
+
+        mChangeSkinButton.setOnClickListener(v -> {
+            if (Accounts.getCurrent() == null) {
+                Toast.makeText(requireContext(), R.string.no_saved_accounts, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            mSkinPickerLauncher.launch("image/png");
+        });
+        updateCharacterView();
 
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
@@ -103,6 +129,42 @@ public class MainMenuFragment extends Fragment {
         super.onResume();
         LauncherActivity.applyFragmentBackground(mRootView, mBottomBarView);
         ExtraCore.setValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, true);
+        updateCharacterView();
+    }
+
+    private void updateCharacterView() {
+        if (mCharacterNickname == null || mCharacterSkinHead == null) return;
+        Account account = Accounts.getCurrent();
+        if (account == null) {
+            mCharacterNickname.setText(R.string.no_saved_accounts);
+            mCharacterSkinHead.setImageResource(R.drawable.ic_px_edit);
+            return;
+        }
+        mCharacterNickname.setText(account.username);
+        Bitmap face = account.getSkinFace();
+        if (face != null) {
+            mCharacterSkinHead.setImageBitmap(face);
+        } else {
+            mCharacterSkinHead.setImageResource(R.drawable.ic_px_edit);
+        }
+    }
+
+    private void onSkinPicked(@Nullable Uri uri) {
+        if (uri == null) return;
+        Account account = Accounts.getCurrent();
+        if (account == null) return;
+        try (InputStream is = requireContext().getContentResolver().openInputStream(uri)) {
+            Bitmap skinBitmap = BitmapFactory.decodeStream(is);
+            if (skinBitmap != null && account.setCustomSkin(skinBitmap)) {
+                skinBitmap.recycle();
+                updateCharacterView();
+                Toast.makeText(requireContext(), R.string.mcl_skin_updated, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(requireContext(), R.string.mcl_skin_failed, Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), R.string.mcl_skin_failed, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void runInstallerWithConfirmation() {

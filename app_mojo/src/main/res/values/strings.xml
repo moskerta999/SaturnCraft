@@ -588,4 +588,7 @@
     <string name="preference_animated_background_description">Loop the animated video on the main and login screens</string>
     <string name="preference_show_navigation_bar_title">Navigation bar</string>
     <string name="preference_show_navigation_bar_description">Show the Android navigation bar (disabled by default during gameplay)</string>
+    <string name="mcl_change_skin">Change Skin</string>
+    <string name="mcl_skin_updated">Skin updated</string>
+    <string name="mcl_skin_failed">Failed to load skin</string>
 </resources>

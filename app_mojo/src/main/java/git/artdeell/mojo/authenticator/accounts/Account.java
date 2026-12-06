@@ -89,13 +89,42 @@ public class Account {
      }
 
     public Bitmap getSkinFace(){
-        if(isLocal()) return null;
         File skinFaceFile = getSkinFaceFile();
-        if(!skinFaceFile.exists()) return null;
+        if(!skinFaceFile.exists()) {
+            if(isLocal()) return null;
+            return null;
+        }
         if(mFaceCache == null) {
             mFaceCache = BitmapFactory.decodeFile(skinFaceFile.getAbsolutePath());
         }
         return mFaceCache;
+    }
+
+    public File getCustomSkinFile() {
+        File dir = new File(Tools.DIR_DATA, "custom_skins");
+        FileUtils.ensureDirectorySilently(dir);
+        return new File(dir, "skin-" + username + "-" + authType.name() + ".png");
+    }
+
+    public boolean setCustomSkin(Bitmap skinBitmap) {
+        if (skinBitmap == null) return false;
+        File skinFile = getCustomSkinFile();
+        try (FileOutputStream fos = new FileOutputStream(skinFile)) {
+            skinBitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
+        } catch (IOException e) {
+            Log.w("SkinLoader", "Could not save custom skin", e);
+            return false;
+        }
+        Bitmap skinFace = new SkinHeadRenderer().render(100, skinBitmap);
+        if (skinFace != null) {
+            try (FileOutputStream fos = new FileOutputStream(getSkinFaceFile())) {
+                skinFace.compress(Bitmap.CompressFormat.WEBP, 90, fos);
+            } catch (IOException e) {
+                Log.w("SkinLoader", "Could not save custom skin face", e);
+            }
+        }
+        mFaceCache = null;
+        return true;
     }
 
     private File getSkinFaceFile() {
