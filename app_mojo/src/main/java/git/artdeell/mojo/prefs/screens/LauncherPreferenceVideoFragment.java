@@ -177,41 +177,6 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         computeVisibility();
     }
 
-    private void showCustomThemeCreatorDialog() {
-        android.widget.LinearLayout layout = new android.widget.LinearLayout(requireContext());
-        layout.setOrientation(android.widget.LinearLayout.VERTICAL);
-        int pad = (int) (16 * getResources().getDisplayMetrics().density);
-        layout.setPadding(pad, pad, pad, pad);
-
-        final android.widget.EditText primaryInput = new android.widget.EditText(requireContext());
-        primaryInput.setHint("Kolor główny (hex, np. #6200EE)");
-        primaryInput.setText(LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY);
-        layout.addView(primaryInput);
-
-        final android.widget.EditText bgInput = new android.widget.EditText(requireContext());
-        bgInput.setHint("Kolor tła (hex, np. #121212)");
-        bgInput.setText(LauncherPreferences.PREF_CUSTOM_THEME_BG);
-        layout.addView(bgInput);
-
-        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                .setTitle("Kreator własnego motywu")
-                .setView(layout)
-                .setPositiveButton(android.R.string.ok, (d, w) -> {
-                    String primary = primaryInput.getText().toString().trim();
-                    String bg = bgInput.getText().toString().trim();
-                    if (!primary.isEmpty()) LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY = primary;
-                    if (!bg.isEmpty()) LauncherPreferences.PREF_CUSTOM_THEME_BG = bg;
-                    LauncherPreferences.PREF_LAUNCHER_THEME = "custom";
-                    LauncherPreferences.DEFAULT_PREF.edit()
-                            .putString("customThemePrimary", LauncherPreferences.PREF_CUSTOM_THEME_PRIMARY)
-                            .putString("customThemeBackground", LauncherPreferences.PREF_CUSTOM_THEME_BG)
-                            .putString("launcherTheme", "custom")
-                            .apply();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
-    }
-
     private void computeVisibility(){
         requirePreference("force_vsync", SwitchPreferenceCompat.class)
                 .setVisible(LauncherPreferences.PREF_USE_ALTERNATE_SURFACE);
