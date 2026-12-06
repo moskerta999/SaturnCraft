@@ -1,5 +1,3 @@
-name: Android CI
-
 on:
   push:
   workflow_dispatch:
@@ -23,6 +21,7 @@ jobs:
         uses: dawidd6/action-download-artifact@v6
         continue-on-error: true
         with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           repo: MojoLauncher/LTW
           workflow: android.yml
           workflow_conclusion: success
@@ -30,10 +29,10 @@ jobs:
           path: app_mojo/libs
 
       - name: Get Mesa
-        uses: dawidd6/action-download-artifact@v6  
+        uses: dawidd6/action-download-artifact@v6
         continue-on-error: true
         with:
-          github_token: ${{ secrets.MESA_ACTIONS }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           repo: MojoLauncher/mesa-unified2
           workflow: android.yml
           workflow_conclusion: success
