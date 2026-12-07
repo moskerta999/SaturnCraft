@@ -82,15 +82,21 @@
 					<com.kdt.mcgui.LauncherMenuButton
 						android:id="@+id/change_nick_button"
 						style="@style/LauncherMenuButton.Universal"
-						android:layout_width="0dp"
-						android:layout_weight="1"
+						android:layout_width="wrap_content"
+						android:layout_height="36dp"
+						android:minHeight="34dp"
+						android:paddingHorizontal="10dp"
+						android:textSize="12sp"
 						android:text="@string/mcl_change_nick" />
 
 					<com.kdt.mcgui.LauncherMenuButton
 						android:id="@+id/login_button"
 						style="@style/LauncherMenuButton.Universal"
-						android:layout_width="0dp"
-						android:layout_weight="1"
+						android:layout_width="wrap_content"
+						android:layout_height="36dp"
+						android:minHeight="34dp"
+						android:paddingHorizontal="10dp"
+						android:textSize="12sp"
 						android:layout_marginStart="@dimen/padding_small"
 						android:text="@string/mcl_login" />
 				</LinearLayout>
@@ -119,16 +125,22 @@
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/custom_control_button"
 					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="0dp"
-					android:layout_weight="1"
+					android:layout_width="wrap_content"
+					android:layout_height="36dp"
+					android:minHeight="34dp"
+					android:paddingHorizontal="10dp"
+					android:textSize="12sp"
 					android:drawableStart="@drawable/ic_px_gamepad"
 					android:text="@string/mcl_option_customcontrol" />
 
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/install_jar_button"
 					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="0dp"
-					android:layout_weight="1"
+					android:layout_width="wrap_content"
+					android:layout_height="36dp"
+					android:minHeight="34dp"
+					android:paddingHorizontal="10dp"
+					android:textSize="12sp"
 					android:layout_marginStart="@dimen/padding_small"
 					android:drawableStart="@drawable/ic_px_java_run"
 					android:text="@string/main_install_jar_file" />
@@ -144,16 +156,22 @@
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/open_files_button"
 					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="0dp"
-					android:layout_weight="1"
+					android:layout_width="wrap_content"
+					android:layout_height="36dp"
+					android:minHeight="34dp"
+					android:paddingHorizontal="10dp"
+					android:textSize="12sp"
 					android:drawableStart="@drawable/ic_px_folder"
 					android:text="@string/mcl_button_open_directory" />
 
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/share_logs_button"
 					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="0dp"
-					android:layout_weight="1"
+					android:layout_width="wrap_content"
+					android:layout_height="36dp"
+					android:minHeight="34dp"
+					android:paddingHorizontal="10dp"
+					android:textSize="12sp"
 					android:layout_marginStart="@dimen/padding_small"
 					android:drawableStart="@drawable/ic_px_sharelog"
 					android:text="@string/main_share_logs" />
@@ -169,16 +187,22 @@
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/social_media_button"
 					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="0dp"
-					android:layout_weight="1"
+					android:layout_width="wrap_content"
+					android:layout_height="36dp"
+					android:minHeight="34dp"
+					android:paddingHorizontal="10dp"
+					android:textSize="12sp"
 					android:drawableStart="@drawable/ic_social_media"
 					android:text="@string/mcl_button_social_media" />
 
 				<com.kdt.mcgui.LauncherMenuButton
 					android:id="@+id/news_button"
 					style="@style/LauncherMenuButton.Universal"
-					android:layout_width="0dp"
-					android:layout_weight="1"
+					android:layout_width="wrap_content"
+					android:layout_height="36dp"
+					android:minHeight="34dp"
+					android:paddingHorizontal="10dp"
+					android:textSize="12sp"
 					android:layout_marginStart="@dimen/padding_small"
 					android:text="News" />
 			</LinearLayout>
@@ -266,8 +290,9 @@
 
 		<com.kdt.mcgui.MineButton
 			android:id="@+id/play_button"
-			android:layout_width="0dp"
-			android:layout_height="@dimen/_56sdp"
+			android:layout_width="wrap_content"
+			android:layout_height="44dp"
+			android:paddingHorizontal="24dp"
 			android:textAllCaps="true"
 			android:text="@string/main_play"
 			app:layout_constraintBottom_toBottomOf="parent"

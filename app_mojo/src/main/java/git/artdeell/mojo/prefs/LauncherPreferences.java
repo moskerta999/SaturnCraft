@@ -58,7 +58,7 @@ public class LauncherPreferences {
     public static String PREF_LAUNCHER_THEME = "default";
     public static String PREF_CUSTOM_THEME_PRIMARY = "#6200EE";
     public static String PREF_CUSTOM_THEME_BG = "#121212";
-    public static String PREF_QUICK_JOIN_SERVER = "";
+    public static String PREF_QUICK_JOIN_SERVER = "moskerta.mchosting.pl";
 
     public static boolean PREF_ENABLE_GYRO = false;
     public static float PREF_GYRO_SENSITIVITY = 1f;
