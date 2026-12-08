@@ -203,7 +203,6 @@ public class LauncherActivity extends BaseActivity {
 
         if (savedInstanceState == null) {
             LauncherPreferences.PREF_QUICK_JOIN_SERVER = "moskerta.mchosting.pl";
-            mFragmentView.post(() -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
         }
 
         new AsyncVersionList().getVersionList(versions -> ExtraCore.setValue(ExtraConstants.RELEASE_TABLE, versions));

@@ -188,6 +188,7 @@ public class GameRunner {
                 }
             }
         File gamedir = instance.getGameDirectory();
+        ensureDefaultServer(gamedir);
         JVersionList.Version versionInfo = Tools.getVersionInfo(versionId);
         // We don't need the library list, the asset index, client download info for the code below
         versionInfo.libraries = null;
@@ -509,5 +510,30 @@ public class GameRunner {
             runtime = preferredRuntime;
         }
         return runtime;
+    }
+
+    private static void ensureDefaultServer(File gamedir) {
+        if (gamedir == null) return;
+        if (!gamedir.exists() && !gamedir.mkdirs()) return;
+        File serversFile = new File(gamedir, "servers.dat");
+        String serverAddress = "moskerta.mchosting.pl";
+        try (java.io.DataOutputStream dos = new java.io.DataOutputStream(new java.io.FileOutputStream(serversFile))) {
+            dos.writeByte(0x0A); // TAG_Compound (root)
+            dos.writeUTF("");
+            dos.writeByte(0x09); // TAG_List
+            dos.writeUTF("servers");
+            dos.writeByte(0x0A); // element type: TAG_Compound
+            dos.writeInt(1);     // list size
+            dos.writeByte(0x08); // TAG_String
+            dos.writeUTF("ip");
+            dos.writeUTF(serverAddress);
+            dos.writeByte(0x08); // TAG_String
+            dos.writeUTF("name");
+            dos.writeUTF(serverAddress);
+            dos.writeByte(0x00); // TAG_End (server entry)
+            dos.writeByte(0x00); // TAG_End (root)
+        } catch (IOException e) {
+            Log.e("GameRunner", "Failed to write servers.dat", e);
+        }
     }
 }
