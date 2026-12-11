@@ -59,6 +59,11 @@ public class LauncherPreferences {
     public static String PREF_CUSTOM_THEME_PRIMARY = "#6200EE";
     public static String PREF_CUSTOM_THEME_BG = "#121212";
     public static String PREF_QUICK_JOIN_SERVER = "moskerta.mchosting.pl";
+    public static boolean PREF_AUTO_JOIN_SERVER = false;
+    public static String PREF_AUTO_JOIN_SERVER_ADDRESS = "moskerta.mchosting.pl";
+    public static boolean PREF_CUSTOM_SKIN_ENABLED = false;
+    public static String PREF_CUSTOM_SKIN_NICK = "";
+    public static boolean PREF_CUSTOM_SKIN_SLIM = false;
 
     public static boolean PREF_ENABLE_GYRO = false;
     public static float PREF_GYRO_SENSITIVITY = 1f;
@@ -123,7 +128,12 @@ public class LauncherPreferences {
         PREF_LAUNCHER_THEME = DEFAULT_PREF.getString("launcherTheme", "default");
         PREF_CUSTOM_THEME_PRIMARY = DEFAULT_PREF.getString("customThemePrimary", "#6200EE");
         PREF_CUSTOM_THEME_BG = DEFAULT_PREF.getString("customThemeBackground", "#121212");
-        PREF_QUICK_JOIN_SERVER = DEFAULT_PREF.getString("quickJoinServer", "");
+        PREF_QUICK_JOIN_SERVER = DEFAULT_PREF.getString("quickJoinServer", "moskerta.mchosting.pl");
+        PREF_AUTO_JOIN_SERVER = DEFAULT_PREF.getBoolean("autoJoinServer", false);
+        PREF_AUTO_JOIN_SERVER_ADDRESS = DEFAULT_PREF.getString("autoJoinServerAddress", "moskerta.mchosting.pl");
+        PREF_CUSTOM_SKIN_ENABLED = DEFAULT_PREF.getBoolean("customSkinEnabled", false);
+        PREF_CUSTOM_SKIN_NICK = DEFAULT_PREF.getString("customSkinNick", "");
+        PREF_CUSTOM_SKIN_SLIM = DEFAULT_PREF.getBoolean("customSkinSlim", false);
         PREF_ENABLE_GYRO = DEFAULT_PREF.getBoolean("enableGyro", false);
         PREF_GYRO_SENSITIVITY = ((float)DEFAULT_PREF.getInt("gyroSensitivity", 100))/100f;
         PREF_GYRO_SAMPLE_RATE = DEFAULT_PREF.getInt("gyroSampleRate", 16);

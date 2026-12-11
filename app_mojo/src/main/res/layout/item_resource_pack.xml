@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/padding_small"
+    android:background="@drawable/bg_home_card"
+    android:padding="@dimen/padding_medium">
+
+    <ImageView
+        android:id="@+id/resourcepack_icon"
+        android:layout_width="@dimen/_48sdp"
+        android:layout_height="@dimen/_48sdp"
+        android:scaleType="centerCrop"
+        android:background="@color/background_app"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:src="@drawable/ic_px_image" />
+
+    <TextView
+        android:id="@+id/resourcepack_name"
+        style="@style/TextAppearance.AppCompat.Body2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/padding_moderate"
+        android:layout_marginEnd="@dimen/padding_small"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/primary_text"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/resourcepack_delete_button"
+        app:layout_constraintStart_toEndOf="@id/resourcepack_icon"
+        app:layout_constraintTop_toTopOf="@id/resourcepack_icon"
+        tools:text="Faithful 32x" />
+
+    <TextView
+        android:id="@+id/resourcepack_description"
+        style="@style/TextAppearance.AppCompat.Body1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="@dimen/padding_small"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/secondary_text"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@id/resourcepack_icon"
+        app:layout_constraintEnd_toStartOf="@id/resourcepack_delete_button"
+        app:layout_constraintStart_toStartOf="@id/resourcepack_name"
+        app:layout_constraintTop_toBottomOf="@id/resourcepack_name"
+        app:layout_constraintVertical_bias="0.0"
+        tools:text="Default textures in higher resolution" />
+
+    <ImageButton
+        android:id="@+id/resourcepack_delete_button"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/global_remove"
+        android:padding="6dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_px_trash"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

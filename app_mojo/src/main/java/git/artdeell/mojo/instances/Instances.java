@@ -142,7 +142,9 @@ public class Instances {
     private static void createFirstTimeInstance() throws IOException {
         internalCreateInstance((instance)-> {
             instance.sharedData = true;
-            instance.versionId = "1.12.2";
+            instance.name = "Fabric 1.21.4";
+            instance.icon = "fabric";
+            instance.versionId = "fabric-loader-0.16.5-1.21.4";
         }, null);
     }
 
@@ -153,7 +155,9 @@ public class Instances {
     public static Instance createDefaultInstance() throws IOException {
         return createInstance((instance)-> {
             instance.sharedData = true;
-            instance.versionId = Instance.VERSION_LATEST_RELEASE;
+            instance.name = "Fabric 1.21.4";
+            instance.icon = "fabric";
+            instance.versionId = "fabric-loader-0.16.5-1.21.4";
         }, null);
     }
 

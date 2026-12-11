@@ -12,7 +12,9 @@ import git.artdeell.mojo.Architecture;
 import git.artdeell.mojo.JVersionList;
 import git.artdeell.mojo.Logger;
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.authenticator.LocalSkinServer;
 import git.artdeell.mojo.authenticator.accounts.Account;
+import git.artdeell.mojo.fragments.SkinsFragment;
 import git.artdeell.mojo.game.renderer.def.Renderers;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
 import git.artdeell.mojo.instances.Instance;
@@ -300,7 +302,8 @@ public class GameRunner {
         FileUtils.ensureDirectory(lwjglExtractDir);
         javaArgList.add("-Dorg.lwjgl.system.SharedLibraryExtractPath="+lwjglExtractDir.getAbsolutePath());
 
-        addAuthlibInjectorArgs(javaArgList, account);
+        LocalSkinServer localSkinServer = maybeStartLocalSkinServer(account);
+        addAuthlibInjectorArgs(javaArgList, account, localSkinServer);
         addNoBlocklistArgs(javaArgList);
 
         mergeMoJsonArgs(javaArgList, getMoJsonJvmArgs(versionId));
@@ -379,10 +382,35 @@ public class GameRunner {
         return false;
     }
 
-    private static void addAuthlibInjectorArgs(List<String> javaArgList, Account account) {
+    private static LocalSkinServer maybeStartLocalSkinServer(Account account) {
+        if (!LauncherPreferences.PREF_CUSTOM_SKIN_ENABLED || account.authType.injectorUrl != null) {
+            return null;
+        }
+        File skinFile = SkinsFragment.getCustomSkinFile();
+        if (!skinFile.isFile()) return null;
+        try {
+            return LocalSkinServer.start(
+                    account.username,
+                    account.profileId,
+                    skinFile,
+                    LauncherPreferences.PREF_CUSTOM_SKIN_SLIM
+            );
+        } catch (IOException e) {
+            Log.w("GameRunner", "Failed to start local skin server", e);
+            return null;
+        }
+    }
+
+    private static void addAuthlibInjectorArgs(List<String> javaArgList, Account account, LocalSkinServer localSkinServer) {
         String injectorUrl = account.authType.injectorUrl;
-        if(injectorUrl == null) return;
-        javaArgList.add("-javaagent:"+Tools.DIR_DATA+"/authlib-injector/authlib-injector.jar="+injectorUrl);
+        if (injectorUrl != null) {
+            javaArgList.add("-javaagent:" + Tools.DIR_DATA + "/authlib-injector/authlib-injector.jar=" + injectorUrl);
+            return;
+        }
+        if (localSkinServer != null) {
+            javaArgList.add("-javaagent:" + Tools.DIR_DATA + "/authlib-injector/authlib-injector.jar=" + localSkinServer.getInjectorUrl());
+            javaArgList.add("-Dauthlibinjector.side=client");
+        }
     }
 
     private static void addNoBlocklistArgs(List<String> javaArgList) {
@@ -483,7 +511,54 @@ public class GameRunner {
         if(versionInfo.minecraftArguments != null){
             clientArgs.addAll(splitAndFilterEmpty(versionInfo.minecraftArguments));
         }
-        return JSONUtils.insertJSONValueList(clientArgs, varArgMap);
+        List<String> resolvedArgs = JSONUtils.insertJSONValueList(clientArgs, varArgMap);
+        appendQuickJoinArgs(resolvedArgs, versionInfo);
+        return resolvedArgs;
+    }
+
+    private static void appendQuickJoinArgs(List<String> clientArgs, JVersionList.Version versionInfo) {
+        String targetServer = LauncherPreferences.PREF_QUICK_JOIN_SERVER != null
+                ? LauncherPreferences.PREF_QUICK_JOIN_SERVER.trim() : "";
+        if (targetServer.isEmpty() && LauncherPreferences.PREF_AUTO_JOIN_SERVER) {
+            targetServer = LauncherPreferences.PREF_AUTO_JOIN_SERVER_ADDRESS != null
+                    ? LauncherPreferences.PREF_AUTO_JOIN_SERVER_ADDRESS.trim() : "";
+            if (targetServer.isEmpty()) {
+                targetServer = "moskerta.mchosting.pl";
+            }
+        }
+        if (targetServer.isEmpty()) return;
+
+        String host = targetServer;
+        String port = "25565";
+        int colonIdx = targetServer.lastIndexOf(':');
+        if (colonIdx > 0 && colonIdx < targetServer.length() - 1) {
+            String candidatePort = targetServer.substring(colonIdx + 1).trim();
+            if (candidatePort.matches("\\d+")) {
+                host = targetServer.substring(0, colonIdx).trim();
+                port = candidatePort;
+            }
+        }
+        if (host.isEmpty()) return;
+
+        boolean useQuickPlay = false;
+        try {
+            Date creationDate = DateUtils.getOriginalReleaseDate(versionInfo);
+            // Minecraft 23w14a (April 2023) replaced --server/--port with --quickPlayMultiplayer
+            if (creationDate != null && !DateUtils.dateBefore(creationDate, 2023, 3, 5)) {
+                useQuickPlay = true;
+            }
+        } catch (ParseException ignored) {
+        }
+
+        if (useQuickPlay) {
+            clientArgs.add("--quickPlayMultiplayer");
+            clientArgs.add(host + ":" + port);
+        } else {
+            clientArgs.add("--server");
+            clientArgs.add(host);
+            clientArgs.add("--port");
+            clientArgs.add(port);
+        }
     }
 
     private static List<String> splitAndFilterEmpty(String argStr) {

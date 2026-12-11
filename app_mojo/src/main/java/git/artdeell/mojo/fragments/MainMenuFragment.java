@@ -66,6 +66,8 @@ public class MainMenuFragment extends Fragment {
         Button mNewsButton = view.findViewById(R.id.news_button);
         Button mDiscordButton = view.findViewById(R.id.social_media_button);
         Button mModsButton = view.findViewById(R.id.mods_button);
+        Button mResourcePacksButton = view.findViewById(R.id.resource_packs_button);
+        Button mSkinsButton = view.findViewById(R.id.skins_button);
         Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
@@ -105,6 +107,14 @@ public class MainMenuFragment extends Fragment {
         if (mModsButton != null) {
             mModsButton.setOnClickListener(v ->
                     Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null));
+        }
+        if (mResourcePacksButton != null) {
+            mResourcePacksButton.setOnClickListener(v ->
+                    Tools.swapFragment(requireActivity(), ResourcePacksFragment.class, ResourcePacksFragment.TAG, null));
+        }
+        if (mSkinsButton != null) {
+            mSkinsButton.setOnClickListener(v ->
+                    Tools.swapFragment(requireActivity(), SkinsFragment.class, SkinsFragment.TAG, null));
         }
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation());

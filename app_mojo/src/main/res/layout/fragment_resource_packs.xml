@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_app"
+    android:padding="@dimen/padding_large">
+
+    <LinearLayout
+        android:id="@+id/resourcepacks_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_home_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/padding_medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/resourcepacks_title"
+            android:textColor="@color/primary_text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <com.kdt.mcgui.LauncherMenuButton
+            android:id="@+id/resourcepacks_open_folder_button"
+            style="@style/LauncherMenuButton.Universal"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:minHeight="36dp"
+            android:paddingHorizontal="12dp"
+            android:drawableStart="@drawable/ic_px_folder"
+            android:text="@string/resourcepacks_open_folder"
+            android:textSize="12sp" />
+
+        <com.kdt.mcgui.MineButton
+            android:id="@+id/resourcepacks_add_button"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginStart="@dimen/padding_small"
+            android:paddingHorizontal="14dp"
+            android:text="@string/resourcepacks_add_button"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/resourcepacks_recycler"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/padding_medium"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/resourcepacks_header" />
+
+    <TextView
+        android:id="@+id/resourcepacks_empty_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/resourcepacks_empty"
+        android:textColor="@color/secondary_text"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/resourcepacks_header" />
+
+    <ProgressBar
+        android:id="@+id/resourcepacks_loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/resourcepacks_header" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

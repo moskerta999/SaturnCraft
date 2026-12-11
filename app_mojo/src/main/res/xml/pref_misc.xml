@@ -61,6 +61,27 @@
             android:title="@string/pref_blocklist_disable_title"
             android:summary="@string/pref_blocklist_disable_description"/>
 
+        <androidx.preference.EditTextPreference
+            android:defaultValue="moskerta.mchosting.pl"
+            android:key="quickJoinServer"
+            android:title="Quick Join Server"
+            android:summary="Adres serwera szybkiego dołączenia"
+            app2:useSimpleSummaryProvider="true"/>
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_px_zap"
+            android:key="autoJoinServer"
+            android:title="@string/pref_auto_join_server_title"
+            android:summary="@string/pref_auto_join_server_summary"/>
+
+        <androidx.preference.EditTextPreference
+            android:defaultValue="moskerta.mchosting.pl"
+            android:dependency="autoJoinServer"
+            android:key="autoJoinServerAddress"
+            android:title="@string/pref_auto_join_address_title"
+            app2:useSimpleSummaryProvider="true"/>
+
 
     </PreferenceCategory>
 

@@ -245,7 +245,7 @@
     <string name="color_default_hex" translatable="false">FFFF0000</string>
     <string name="notif_channel_name">General</string>
     <string name="notif_channel_id" translatable="false">channel_id</string>
-    <string name="lazy_service_default_title">MJ Foreground Service</string>
+    <string name="lazy_service_default_title">SaturnCraft Foreground Service</string>
     <string name="mcl_setting_veroption_installed">Installed</string>
     <string name="use_global_default">(Use global default)</string>
     <string name="default_control">Default controlmap</string>
@@ -348,7 +348,7 @@
     <string name="modpack_download_downloading_mods">Downloading mods (%.2f MB / %.2f MB)</string>
     <string name="modpack_download_downloading_mods_fc">Downloading mods (File %d out of %d)</string>
     <string name="modpack_download_applying_overrides">Applying overrides (%d/%d)</string>
-    <string name="modpack_install_notification_title">MJ Mod Installer</string>
+    <string name="modpack_install_notification_title">SaturnCraft Mod Installer</string>
     <string name="modpack_install_notification_success">Click here to finish mod installation</string>
     <string name="modpack_install_notification_data_not_available">Failed to download mod loader information</string>
     <string name="modpack_install_modloader_download_failed">Failed to download the mod loader files</string>
@@ -597,4 +597,49 @@
     <string name="mcl_login">Log In</string>
     <string name="mcl_skin_updated">Skin updated</string>
     <string name="mcl_skin_failed">Failed to load skin</string>
+
+    <!-- Resource Packs -->
+    <string name="mcl_tab_resourcepacks">Texture Packi</string>
+    <string name="resourcepacks_title">Texture Packi</string>
+    <string name="resourcepacks_add_button">Dodaj Texture Pack</string>
+    <string name="resourcepacks_open_folder">Folder</string>
+    <string name="resourcepacks_empty">Brak zainstalowanych paczek tekstur w folderze resourcepacks.</string>
+    <string name="resourcepack_no_description">Brak opisu w pack.mcmeta</string>
+    <string name="resourcepack_import_success">Texture pack został dodany</string>
+    <string name="resourcepack_import_failed">Nie udało się dodać paczki tekstur</string>
+    <string name="resourcepack_delete_title">Usuń Texture Pack</string>
+    <string name="resourcepack_delete_message">Czy na pewno chcesz usunąć paczkę \"%s\"?</string>
+    <string name="resourcepack_delete_success">Texture pack został usunięty</string>
+    <string name="resourcepack_delete_failed">Nie udało się usunąć paczki tekstur</string>
+
+    <!-- Skins -->
+    <string name="mcl_tab_skins">Skiny</string>
+    <string name="skins_title">Skiny</string>
+    <string name="skins_subtitle">Wpisz nick gracza premium, aby pobrać jego skin i używać go pod własnym nickiem w grze.</string>
+    <string name="skins_nick_hint">Nick gracza premium (np. Dream)</string>
+    <string name="skins_fetch_button">Pobierz</string>
+    <string name="skins_enable_switch">Użyj skina w grze</string>
+    <string name="skins_reset_button">Resetuj</string>
+    <string name="skins_preview_title">Podgląd postaci</string>
+    <string name="skins_preview_head">Głowa 3D</string>
+    <string name="skins_preview_body">Postać 2D</string>
+    <string name="skins_fetch_success">Pobrano skin gracza %s</string>
+    <string name="skins_fetch_failed">Nie znaleziono skina dla podanego nicku</string>
+    <string name="skins_need_download_first">Najpierw pobierz skin po nicku</string>
+    <string name="skins_reset_done">Przywrócono domyślny skin</string>
+    <string name="skins_status_active">Aktywny skin: %1$s (twój nick w grze: %2$s)</string>
+    <string name="skins_status_inactive">Pobrany skin: %1$s (wyłączony)</string>
+    <string name="skins_status_none">Brak własnego skina (twój nick: %s)</string>
+
+    <!-- Extra Options & Advanced Auto-Join -->
+    <string name="mcl_ram_label">Pamięć RAM: %d MB</string>
+    <string name="mcl_version_vanilla">Vanilla</string>
+    <string name="mcl_version_fabric">Fabric</string>
+    <string name="mcl_version_forge">Forge</string>
+    <string name="mcl_version_optifine">OptiFine</string>
+    <string name="mcl_switched_version_type">Wybrano profil: %s</string>
+    <string name="mcl_button_open_screenshots">Zrzuty ekranu</string>
+    <string name="pref_auto_join_server_title">Automatyczne dołączanie do serwera</string>
+    <string name="pref_auto_join_server_summary">Po uruchomieniu gry automatycznie łączy z domyślnym serwerem</string>
+    <string name="pref_auto_join_address_title">Adres serwera (Auto-Join)</string>
 </resources>
