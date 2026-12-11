@@ -201,10 +201,6 @@ public class LauncherActivity extends BaseActivity {
 
         ExtraCore.addExtraListener(ExtraConstants.LAUNCH_GAME, mLaunchGameListener);
 
-        if (savedInstanceState == null) {
-            LauncherPreferences.PREF_QUICK_JOIN_SERVER = "moskerta.mchosting.pl";
-        }
-
         new AsyncVersionList().getVersionList(versions -> ExtraCore.setValue(ExtraConstants.RELEASE_TABLE, versions));
 
         mProgressLayout.observe(ProgressLayout.DOWNLOAD_GAME);
